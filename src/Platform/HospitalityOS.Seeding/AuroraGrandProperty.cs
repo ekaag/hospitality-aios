@@ -65,6 +65,12 @@ internal sealed class AuroraGrandProperty(
         await SeedContentAsync(cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// The restaurants' own rules, once the restaurants exist for them to apply to.
+    /// </summary>
+    public Task SeedDiningPoliciesAsync(CancellationToken cancellationToken) =>
+        PolicyAsync(AuroraGrand.SaffronDressPolicy, PolicyType.DressCode, "Dress code at Saffron", "Smart casual. No sportswear, please.", new SubjectReference(SubjectKind.Restaurant, AuroraGrand.Saffron), cancellationToken);
+
     private async Task SeedSpacesAsync(CancellationToken cancellationToken)
     {
         await SpaceAsync(AuroraGrand.MainBuilding, null, "Main Building", SpaceKind.Building, null, cancellationToken).ConfigureAwait(false);
@@ -76,6 +82,11 @@ internal sealed class AuroraGrandProperty(
         await SpaceAsync(AuroraGrand.Floor4, AuroraGrand.MainBuilding, "Floor 4", SpaceKind.Floor, null, cancellationToken).ConfigureAwait(false);
         await SpaceAsync(AuroraGrand.SaffronDiningRoom, AuroraGrand.MainBuilding, "Saffron Dining Room", SpaceKind.Area, "First floor, up the main staircase.", cancellationToken).ConfigureAwait(false);
         await SpaceAsync(AuroraGrand.HarbourGrillDiningRoom, AuroraGrand.MainBuilding, "Harbour Grill Dining Room", SpaceKind.Area, "Ground floor, off the lobby by the river windows.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(AuroraGrand.RiverLoungeSpace, AuroraGrand.MainBuilding, "River Lounge", SpaceKind.Area, "Mezzanine: one flight up from the lobby, facing the Thames.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(AuroraGrand.SpaSuite, AuroraGrand.LeisureLevel, "Spa Suite", SpaceKind.Area, "Lower ground floor, past the pool hall.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(AuroraGrand.ThermalSuite, AuroraGrand.LeisureLevel, "Thermal Suite", SpaceKind.Area, "Through the pool hall, by the changing rooms.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(AuroraGrand.LibrarySpace, AuroraGrand.MainBuilding, "Library", SpaceKind.Area, "First floor, opposite Saffron.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(AuroraGrand.PlayroomSpace, AuroraGrand.MainBuilding, "Playroom", SpaceKind.Area, "First floor, at the end of the corridor past the library.", cancellationToken).ConfigureAwait(false);
         await SpaceAsync(AuroraGrand.Room412Space, AuroraGrand.Floor4, "Room 412", SpaceKind.Room, null, cancellationToken).ConfigureAwait(false);
         await SpaceAsync(AuroraGrand.Room415Space, AuroraGrand.Floor4, "Room 415", SpaceKind.Room, null, cancellationToken).ConfigureAwait(false);
     }
@@ -94,6 +105,16 @@ internal sealed class AuroraGrandProperty(
             AuroraGrand.DeluxeKing,
             () => accommodations.GetTypeAsync(AuroraGrand.DeluxeKing, cancellationToken),
             () => accommodations.CreateTypeAsync(new CreateAccommodationTypeRequest(AuroraGrand.PropertyId, "Deluxe King", 2, "King bed, city view."), cancellationToken)).ConfigureAwait(false);
+        await steps.EnsureAsync(
+            "room type River Suite",
+            AuroraGrand.RiverSuite,
+            () => accommodations.GetTypeAsync(AuroraGrand.RiverSuite, cancellationToken),
+            () => accommodations.CreateTypeAsync(new CreateAccommodationTypeRequest(AuroraGrand.PropertyId, "River Suite", 3, "A separate sitting room, a king bed, and a marble bathroom, with the Thames below."), cancellationToken)).ConfigureAwait(false);
+        await steps.EnsureAsync(
+            "room type Family Room",
+            AuroraGrand.FamilyRoom,
+            () => accommodations.GetTypeAsync(AuroraGrand.FamilyRoom, cancellationToken),
+            () => accommodations.CreateTypeAsync(new CreateAccommodationTypeRequest(AuroraGrand.PropertyId, "Family Room", 4, "A king bed and two singles, with a bath and a separate shower."), cancellationToken)).ConfigureAwait(false);
         await RoomAsync(AuroraGrand.Room412, AuroraGrand.Room412Space, "412", cancellationToken).ConfigureAwait(false);
         await RoomAsync(AuroraGrand.Room415, AuroraGrand.Room415Space, "415", cancellationToken).ConfigureAwait(false);
     }
@@ -111,12 +132,12 @@ internal sealed class AuroraGrandProperty(
             "amenity Pool",
             AuroraGrand.Pool,
             () => amenities.GetAsync(AuroraGrand.Pool, cancellationToken),
-            () => amenities.CreateAsync(new CreateAmenityRequest(AuroraGrand.PropertyId, "Pool", AmenityCategory.Pool, "Indoor heated pool, 18 metres, with loungers.", AuroraGrand.PoolHall), cancellationToken)).ConfigureAwait(false);
+            () => amenities.CreateAsync(new CreateAmenityRequest(AuroraGrand.PropertyId, "Pool", AmenityCategory.Pool, "Indoor heated pool, 18 metres long and 1.4 metres deep, kept at 29 degrees, with loungers and towels at the poolside.", AuroraGrand.PoolHall), cancellationToken)).ConfigureAwait(false);
         await steps.EnsureAsync(
             "amenity Gym",
             AuroraGrand.Gym,
             () => amenities.GetAsync(AuroraGrand.Gym, cancellationToken),
-            () => amenities.CreateAsync(new CreateAmenityRequest(AuroraGrand.PropertyId, "Gym", AmenityCategory.Fitness, "Cardio machines and free weights.", AuroraGrand.FitnessStudio), cancellationToken)).ConfigureAwait(false);
+            () => amenities.CreateAsync(new CreateAmenityRequest(AuroraGrand.PropertyId, "Gym", AmenityCategory.Fitness, "Treadmills, bikes, and rowers, free weights to 40 kg, and a stretching area. Towels and water are provided.", AuroraGrand.FitnessStudio), cancellationToken)).ConfigureAwait(false);
 
         DateOnly christmas = new(localToday.Year, 12, 25);
         await HoursAsync(
@@ -133,7 +154,23 @@ internal sealed class AuroraGrandProperty(
             Daily(new OpeningInterval(new TimeOnly(6, 0), new TimeOnly(23, 0))),
             [],
             cancellationToken).ConfigureAwait(false);
+
+        await AmenityAsync(AuroraGrand.Spa, "The Spa", AmenityCategory.Spa, "Three treatment rooms for massages and facials. A 60-minute signature massage is GBP 110 and a 45-minute facial is GBP 85.", AuroraGrand.SpaSuite, cancellationToken).ConfigureAwait(false);
+        await AmenityAsync(AuroraGrand.SaunaAndSteam, "Sauna and Steam", AmenityCategory.Spa, "A cedar sauna, a eucalyptus steam room, and a cold plunge shower, free for guests.", AuroraGrand.ThermalSuite, cancellationToken).ConfigureAwait(false);
+        await AmenityAsync(AuroraGrand.Library, "The Library", AmenityCategory.Business, "Quiet desks, a printer, and two meeting rooms for up to eight people; meeting rooms are GBP 40 an hour.", AuroraGrand.LibrarySpace, cancellationToken).ConfigureAwait(false);
+        await AmenityAsync(AuroraGrand.Playroom, "The Playroom", AmenityCategory.Family, "Building blocks, books, and a dressing-up box, for ages 3 to 11.", AuroraGrand.PlayroomSpace, cancellationToken).ConfigureAwait(false);
+        await HoursAsync("The Spa hours", AuroraGrand.SpaHours, new SubjectReference(SubjectKind.Amenity, AuroraGrand.Spa), Daily(new OpeningInterval(new TimeOnly(10, 0), new TimeOnly(20, 0))), [], cancellationToken).ConfigureAwait(false);
+        await HoursAsync("Sauna and Steam hours", AuroraGrand.SaunaAndSteamHours, new SubjectReference(SubjectKind.Amenity, AuroraGrand.SaunaAndSteam), Daily(new OpeningInterval(new TimeOnly(7, 0), new TimeOnly(21, 0))), [], cancellationToken).ConfigureAwait(false);
+        await HoursAsync("The Library hours", AuroraGrand.LibraryHours, new SubjectReference(SubjectKind.Amenity, AuroraGrand.Library), Daily(new OpeningInterval(new TimeOnly(7, 0), new TimeOnly(23, 0))), [], cancellationToken).ConfigureAwait(false);
+        await HoursAsync("The Playroom hours", AuroraGrand.PlayroomHours, new SubjectReference(SubjectKind.Amenity, AuroraGrand.Playroom), Daily(new OpeningInterval(new TimeOnly(9, 0), new TimeOnly(18, 0))), [], cancellationToken).ConfigureAwait(false);
     }
+
+    private Task<AmenityResponse> AmenityAsync(Guid id, string name, AmenityCategory category, string description, SpaceId location, CancellationToken cancellationToken) =>
+        steps.EnsureAsync(
+            $"amenity {name}",
+            id,
+            () => amenities.GetAsync(id, cancellationToken),
+            () => amenities.CreateAsync(new CreateAmenityRequest(AuroraGrand.PropertyId, name, category, description, location), cancellationToken));
 
     private Task HoursAsync(
         string record,
@@ -183,6 +220,10 @@ internal sealed class AuroraGrandProperty(
             "Venta Pillar is non-smoking throughout, including balconies. A GBP 250 cleaning charge applies.",
             null,
             cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(AuroraGrand.SpaAgePolicy, PolicyType.AgeRestriction, "Spa treatments", "Treatments are for guests aged 16 and over; under-18s need an adult with them. Please arrive 15 minutes early.", new SubjectReference(SubjectKind.Amenity, AuroraGrand.Spa), cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(AuroraGrand.SpaCancellationPolicy, PolicyType.Cancellation, "Changing a treatment", "Treatments can be moved or cancelled free of charge up to 12 hours before; after that the full price applies.", new SubjectReference(SubjectKind.Amenity, AuroraGrand.Spa), cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(AuroraGrand.SaunaAgePolicy, PolicyType.AgeRestriction, "Sauna and steam", "Guests must be 16 or over. Please shower first, and stay no longer than 15 minutes at a time.", new SubjectReference(SubjectKind.Amenity, AuroraGrand.SaunaAndSteam), cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(AuroraGrand.PlayroomPolicy, PolicyType.Children, "Children in the playroom", "Children must have an adult with them, except during kids club.", new SubjectReference(SubjectKind.Amenity, AuroraGrand.Playroom), cancellationToken).ConfigureAwait(false);
     }
 
     private async Task PolicyAsync(Guid id, PolicyType type, string title, string text, SubjectReference? appliesTo, CancellationToken cancellationToken)
@@ -206,7 +247,7 @@ internal sealed class AuroraGrandProperty(
             AuroraGrand.OverviewContent,
             ContentType.Overview,
             "Welcome to Venta Pillar",
-            "A riverside hotel on the Strand with an indoor pool, a gym, Saffron for modern Indian dining, and Harbour Grill for seafood.",
+            "A riverside hotel on the Strand with an indoor pool, a spa, a sauna, a gym, and a library. Saffron serves modern Indian food, Harbour Grill serves seafood, and the River Lounge serves breakfast and afternoon tea.",
             [],
             cancellationToken).ConfigureAwait(false);
         await ContentAsync(
@@ -223,6 +264,8 @@ internal sealed class AuroraGrandProperty(
             "Valet parking is at the Savoy Street entrance, GBP 45 per night. Leave your keys with the doorman.",
             ["parking", "car"],
             cancellationToken).ConfigureAwait(false);
+        await ContentAsync(AuroraGrand.BreakfastContent, ContentType.Faq, "Where is breakfast?", "Breakfast is served in the River Lounge, on the mezzanine, from 07:00 to 10:30. In-Room Dining brings it to you from 07:00.", ["breakfast"], cancellationToken).ConfigureAwait(false);
+        await ContentAsync(AuroraGrand.TransportContent, ContentType.Directions, "Getting around London", "Charing Cross station is five minutes on foot, and Embankment Underground station is six. The doorman can call a taxi at any hour.", ["taxi", "station", "underground"], cancellationToken).ConfigureAwait(false);
     }
 
     private async Task ContentAsync(Guid id, ContentType type, string title, string body, ValueList<string> tags, CancellationToken cancellationToken)

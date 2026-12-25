@@ -113,6 +113,7 @@ builder.Services.AddApiDescription();
 builder.Services.AddDevTokens(builder.Configuration, builder.Environment);
 builder.Services.Configure<GuestLinkOptions>(builder.Configuration.GetSection(GuestLinkOptions.SectionName));
 builder.Services.AddStaffWork();
+builder.Services.AddHotelGuide();
 builder.Services.AddGuestRequests();
 builder.Services.AddPropertyIntegrations();
 builder.Services.AddRealtime(builder.Configuration);

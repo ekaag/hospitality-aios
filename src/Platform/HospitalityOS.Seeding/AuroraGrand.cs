@@ -305,6 +305,181 @@ public static class AuroraGrand
     public static ExternalId AlexPmsGuest { get; } = new("AG-GST-5512");
 
     /// <summary>
+    /// River Lounge.
+    /// </summary>
+    public static SpaceId RiverLoungeSpace { get; } = new(Id(19));
+
+    /// <summary>
+    /// Spa Suite.
+    /// </summary>
+    public static SpaceId SpaSuite { get; } = new(Id(21));
+
+    /// <summary>
+    /// Thermal Suite.
+    /// </summary>
+    public static SpaceId ThermalSuite { get; } = new(Id(22));
+
+    /// <summary>
+    /// Library.
+    /// </summary>
+    public static SpaceId LibrarySpace { get; } = new(Id(23));
+
+    /// <summary>
+    /// Playroom.
+    /// </summary>
+    public static SpaceId PlayroomSpace { get; } = new(Id(24));
+
+    /// <summary>
+    /// The River Suite room type.
+    /// </summary>
+    public static Guid RiverSuite { get; } = Id(25);
+
+    /// <summary>
+    /// The Family Room room type.
+    /// </summary>
+    public static Guid FamilyRoom { get; } = Id(26);
+
+    /// <summary>
+    /// The Spa.
+    /// </summary>
+    public static Guid Spa { get; } = Id(32);
+
+    /// <summary>
+    /// The Spa: opening hours.
+    /// </summary>
+    public static Guid SpaHours { get; } = Id(332);
+
+    /// <summary>
+    /// Sauna and Steam.
+    /// </summary>
+    public static Guid SaunaAndSteam { get; } = Id(33);
+
+    /// <summary>
+    /// Sauna and Steam: opening hours.
+    /// </summary>
+    public static Guid SaunaAndSteamHours { get; } = Id(333);
+
+    /// <summary>
+    /// The Library.
+    /// </summary>
+    public static Guid Library { get; } = Id(34);
+
+    /// <summary>
+    /// The Library: opening hours.
+    /// </summary>
+    public static Guid LibraryHours { get; } = Id(334);
+
+    /// <summary>
+    /// The Playroom.
+    /// </summary>
+    public static Guid Playroom { get; } = Id(35);
+
+    /// <summary>
+    /// The Playroom: opening hours.
+    /// </summary>
+    public static Guid PlayroomHours { get; } = Id(335);
+
+    /// <summary>
+    /// The Lobby Bar.
+    /// </summary>
+    public static Guid LobbyBarVenue { get; } = Id(72);
+
+    /// <summary>
+    /// The Lobby Bar: opening hours.
+    /// </summary>
+    public static Guid LobbyBarVenueHours { get; } = Id(372);
+
+    /// <summary>
+    /// River Lounge.
+    /// </summary>
+    public static Guid RiverLounge { get; } = Id(73);
+
+    /// <summary>
+    /// River Lounge: opening hours.
+    /// </summary>
+    public static Guid RiverLoungeHours { get; } = Id(373);
+
+    /// <summary>
+    /// In-Room Dining.
+    /// </summary>
+    public static Guid InRoomDining { get; } = Id(74);
+
+    /// <summary>
+    /// In-Room Dining: opening hours.
+    /// </summary>
+    public static Guid InRoomDiningHours { get; } = Id(374);
+
+    /// <summary>
+    /// Spa treatments.
+    /// </summary>
+    public static Guid SpaAgePolicy { get; } = Id(55);
+
+    /// <summary>
+    /// Changing a treatment.
+    /// </summary>
+    public static Guid SpaCancellationPolicy { get; } = Id(56);
+
+    /// <summary>
+    /// Sauna and steam.
+    /// </summary>
+    public static Guid SaunaAgePolicy { get; } = Id(57);
+
+    /// <summary>
+    /// Children in the playroom.
+    /// </summary>
+    public static Guid PlayroomPolicy { get; } = Id(58);
+
+    /// <summary>
+    /// Dress code at Saffron.
+    /// </summary>
+    public static Guid SaffronDressPolicy { get; } = Id(59);
+
+    /// <summary>
+    /// Where is breakfast?.
+    /// </summary>
+    public static Guid BreakfastContent { get; } = Id(63);
+
+    /// <summary>
+    /// Getting around London.
+    /// </summary>
+    public static Guid TransportContent { get; } = Id(64);
+
+    /// <summary>
+    /// The dinner menu, its dishes numbered from 820.
+    /// </summary>
+    public static Guid HarbourGrillDinner { get; } = Id(82);
+
+    /// <summary>
+    /// The cocktails and small plates menu, its dishes numbered from 830.
+    /// </summary>
+    public static Guid LobbyBarMenu { get; } = Id(83);
+
+    /// <summary>
+    /// The breakfast menu, its dishes numbered from 840.
+    /// </summary>
+    public static Guid RiverLoungeBreakfast { get; } = Id(84);
+
+    /// <summary>
+    /// The afternoon tea menu, its dishes numbered from 850.
+    /// </summary>
+    public static Guid AfternoonTea { get; } = Id(85);
+
+    /// <summary>
+    /// The all day menu, its dishes numbered from 860.
+    /// </summary>
+    public static Guid InRoomMenu { get; } = Id(86);
+
+    /// <summary>
+    /// Scone masterclass.
+    /// </summary>
+    public static Guid AfternoonOfScones { get; } = Id(94);
+
+    /// <summary>
+    /// Thames walk.
+    /// </summary>
+    public static Guid ThamesWalk { get; } = Id(95);
+
+    /// <summary>
     /// The property's calendar date at <paramref name="now"/>.
     /// </summary>
     public static DateOnly LocalToday(DateTimeOffset now) =>
@@ -320,6 +495,9 @@ public static class AuroraGrand
     ];
 
     internal static DateOnly AlexDeparture(DateOnly arrival) => arrival.AddDays(3);
+
+    // A dish the seed refers to only by its place on the menu.
+    internal static Guid Dish(int number) => Id(number);
 
     private static Guid Id(int number) => Guid.Parse($"aa000000-0000-4000-8000-{number.ToString("D12", CultureInfo.InvariantCulture)}", CultureInfo.InvariantCulture);
 }

@@ -71,14 +71,52 @@ test("each place on the Mysore Grand's home page has an answer to what it offers
   const replies = page.getByRole("list", { name: "Messages" }).locator('li[data-sender="Concierge"]');
   let answered = 0;
 
-  for (const [question, answer] of [
-    ["What time is check-out?", "check-out is by 12:00"],
-    ["What vegetarian dishes does Ambari have?", "Mysore masala dosa"],
-    ["What kind of food does Chamundi Terrace serve?", "tandoor and grill"],
-    ["When is the spa open?", "09:00 to 21:00"],
-    ["When is the palace lit up?", "19:00 to 19:45"],
+  for (const [place, question, answer] of [
+    ["Maharaja Suite", "What time is check-out?", "check-out is by 12:00"],
+    ["Ambari", "What vegetarian dishes does Ambari have?", "Mysore masala dosa"],
+    ["Chamundi Terrace", "What kind of food does Chamundi Terrace serve?", "tandoor and grill"],
+    ["Ambavilas Lounge", "What comes with high tea?", "INR 950"],
+    ["In-Room Dining", "What is on the room service menu?", "chicken biryani"],
+    ["Ayurveda Spa", "When is the spa open?", "09:00 to 21:00"],
+    ["The Gym", "When is the gym open?", "05:30 to 22:00"],
+    ["The Royal Library", "When is the library open?", "08:00 to 22:00"],
+    ["The Toy Room", "When is the toy room open?", "09:00 to 19:00"],
+    ["Mysore Palace", "When is the palace lit up?", "19:00 to 19:45"],
   ] as const) {
-    await page.getByRole("button", { name: question }).click();
+    await page.getByRole("button", { name: place, exact: true }).click();
+    await page.getByRole("dialog", { name: place }).getByRole("button", { name: question }).click();
+    await expect(replies).toHaveCount(++answered);
+    await expect(replies.last()).toContainText(answer);
+  }
+});
+
+test("a place opens with its hours, menu, and rules from the hotel's records", async ({ page }) => {
+  await page.goto(apps.guest);
+  await hotelPicker(page).selectOption({ label: "Venta Pillar" });
+  await page.getByRole("button", { name: "Alex Morgan" }).click();
+
+  await page.getByRole("button", { name: "Harbour Grill", exact: true }).click();
+  const grill = page.getByRole("dialog", { name: "Harbour Grill" });
+  await expect(grill).toContainText("12:00 to 15:00 and 18:00 to 22:00");
+  await expect(grill).toContainText("Dover sole");
+  await expect(grill).toContainText("£42");
+  await page.keyboard.press("Escape");
+  await expect(grill).toHaveCount(0);
+
+  const replies = page.getByRole("list", { name: "Messages" }).locator('li[data-sender="Concierge"]');
+  let answered = 0;
+
+  for (const [place, question, answer] of [
+    ["River Lounge", "What comes with afternoon tea?", "GBP 48"],
+    ["The Lobby Bar", "What cocktails does the bar make?", "Pillar Negroni"],
+    ["In-Room Dining", "What is on the room service menu?", "club sandwich"],
+    ["The Spa", "When is the spa open?", "10:00 to 20:00"],
+    ["Sauna and Steam", "When is the sauna open?", "07:00 to 21:00"],
+    ["The Library", "When is the library open?", "07:00 to 23:00"],
+    ["The Playroom", "When is the playroom open?", "09:00 to 18:00"],
+  ] as const) {
+    await page.getByRole("button", { name: place, exact: true }).click();
+    await page.getByRole("dialog", { name: place }).getByRole("button", { name: question }).click();
     await expect(replies).toHaveCount(++answered);
     await expect(replies.last()).toContainText(answer);
   }

@@ -1,4 +1,8 @@
 /* The guest's home page and stay; colours, type, and controls come from the theme. */
+:root {
+  --open: #2f6b46;
+}
+
 .stay {
   display: grid;
   gap: 2rem 4rem;
@@ -151,11 +155,15 @@
   color: var(--alarm);
 }
 
-/* Around the hotel */
+/* The hotel, place by place */
 .discover {
   margin: 0 auto;
   max-width: 96rem;
-  padding: 5rem var(--gutter);
+  padding: 5rem var(--gutter) 0;
+}
+
+.discover:has(+ .events) {
+  padding-bottom: 5rem;
 }
 
 .discover > h2,
@@ -166,7 +174,8 @@
 
 .places {
   display: grid;
-  gap: 3.5rem 2rem;
+  gap: 3rem 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   list-style: none;
   margin: 2.5rem 0 0;
   padding: 0;
@@ -176,6 +185,7 @@
   display: grid;
   gap: 1.25rem;
   grid-template-rows: auto 1fr;
+  position: relative;
 }
 
 .places img,
@@ -194,52 +204,268 @@
   font-size: 2.1rem;
 }
 
+/* The name is the button, and the whole card is its target. */
+.places h3 button {
+  background: none;
+  border: 0;
+  color: inherit;
+  min-height: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.places h3 button::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.places h3 button:focus-visible {
+  outline: 0;
+}
+
+.places li:has(:focus-visible) {
+  outline: 2px solid var(--brass);
+  outline-offset: 6px;
+}
+
+.places li:hover h3 button {
+  background: none;
+  color: var(--brass);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
 .places p {
   margin: 0.35rem 0;
 }
 
-.places .kind {
+.kind {
   color: var(--brass);
 }
 
-.places button,
-.events-intro button {
-  margin-top: 0.75rem;
-  text-align: left;
+.today {
+  font-weight: 500;
 }
 
-@media (min-width: 48rem) {
-  .places {
-    grid-template-columns: repeat(6, 1fr);
+.today .open {
+  color: var(--open);
+  margin-left: 0.75rem;
+}
+
+/* Two rooms share the row, larger than the rest. */
+@media (min-width: 60rem) {
+  [aria-labelledby="rooms"] .places {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .places li {
-    grid-column: span 3;
+  [aria-labelledby="rooms"] .places img {
+    aspect-ratio: 16 / 10;
   }
 }
 
-/* The pool and the rooms lead; the rest follow four abreast. */
-@media (min-width: 75rem) {
-  .places {
-    grid-template-columns: repeat(12, 1fr);
+/* One place in full */
+.place-detail {
+  background: var(--paper);
+  border: 0;
+  color: var(--ink);
+  height: 100dvh;
+  margin: 0 0 0 auto;
+  max-height: none;
+  max-width: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  width: min(100%, 72rem);
+}
+
+.place-detail::backdrop {
+  background: rgb(var(--shade) / 70%);
+}
+
+body:has(.place-detail[open]) {
+  overflow: hidden;
+}
+
+.place-detail .close {
+  background: var(--paper);
+  position: fixed;
+  right: 1.25rem;
+  top: 1.25rem;
+  z-index: 1;
+}
+
+.place-detail .close:hover {
+  background: var(--brass);
+}
+
+.place-detail figure {
+  margin: 0;
+}
+
+.place-detail figure > img {
+  display: block;
+  height: min(58svh, 36rem);
+  object-fit: cover;
+  width: 100%;
+}
+
+.place-detail figure ul {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.place-detail figure li {
+  flex: 0 1 6.5rem;
+}
+
+.place-detail figure li button {
+  border: 0;
+  display: block;
+  opacity: 0.65;
+  padding: 0;
+}
+
+.place-detail figure li button:hover,
+.place-detail figure li button[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.place-detail figure li button[aria-pressed="true"] {
+  box-shadow: 0 3px 0 var(--brass);
+}
+
+.place-detail figure li img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.place-body {
+  display: grid;
+  gap: 2rem 4rem;
+  padding: 2rem clamp(1.25rem, 4vw, 3rem) 4rem;
+}
+
+.place-body header p {
+  margin: 0;
+}
+
+.place-body h2 {
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 400;
+}
+
+.story > p {
+  font-size: 1.15rem;
+  margin-top: 0;
+  max-width: 38rem;
+}
+
+.story ul {
+  margin: 0 0 1.75rem;
+  padding-left: 1.1rem;
+}
+
+.place-body dl {
+  margin: 0;
+}
+
+.place-body dl > div {
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+
+.place-body dt {
+  color: var(--brass);
+}
+
+.place-body dd {
+  margin: 0;
+}
+
+.place-body dd small {
+  color: var(--muted);
+  display: block;
+  font-size: 0.95rem;
+}
+
+.place-body dd .open {
+  color: var(--open);
+  font-weight: 500;
+}
+
+@media (min-width: 60rem) {
+  .place-body {
+    grid-template-columns: 1fr 20rem;
   }
 
-  .places li {
-    grid-column: span 3;
+  .place-body header,
+  .menus {
+    grid-column: 1 / -1;
   }
+}
 
-  .places li:nth-child(1) {
-    grid-column: span 7;
-  }
+.menus {
+  display: grid;
+  gap: 3rem;
+}
 
-  .places li:nth-child(2) {
-    grid-column: span 5;
-  }
+.menus section {
+  border-top: 1px solid var(--brass);
+  padding-top: 1.5rem;
+}
 
-  .places li:nth-child(-n + 2) img {
-    aspect-ratio: auto;
-    height: 32rem;
-  }
+.menus h3 {
+  font-size: 2.25rem;
+}
+
+.menus section > p {
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+
+.menus h4 {
+  color: var(--brass);
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 1.5rem 0 0;
+}
+
+.menus ul {
+  display: grid;
+  gap: 1.1rem 4rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.menus li {
+  column-gap: 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.menus strong {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.menus li > :not(strong, .price) {
+  grid-column: 1;
+}
+
+.menus small {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* What's on */
@@ -288,4 +514,9 @@
 .events li p {
   margin: 0.35rem 0 0;
   opacity: 0.85;
+}
+
+.events .when {
+  color: var(--gilt);
+  opacity: 1;
 }

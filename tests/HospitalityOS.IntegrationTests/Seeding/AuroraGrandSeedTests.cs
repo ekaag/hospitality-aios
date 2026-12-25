@@ -61,17 +61,20 @@ public sealed class AuroraGrandSeedTests : IAsyncDisposable
     }
 
     [Fact]
-    public async Task Demo3_VegetarianFoodIsFoundOnBothRestaurantsMenus()
+    public async Task Demo3_VegetarianFoodIsFoundOnTheMenus()
     {
         SearchRestaurantsOutput restaurants = await api.AskAsGuestAsync<SearchRestaurantsOutput>(
             Tenant, "Dining.SearchRestaurants", new { propertyId = AuroraGrand.PropertyId.Value, dietary = vegetarian }, Cancellation);
         GetMenuOutput saffron = await api.AskAsGuestAsync<GetMenuOutput>(
             Tenant, "Dining.GetMenu", new { restaurantId = AuroraGrand.Saffron, dietary = vegetarian }, Cancellation);
 
-        Assert.Equal(new[] { AuroraGrand.Saffron, AuroraGrand.HarbourGrill }.Order(), restaurants.Restaurants.Select(restaurant => restaurant.Source.Id).Order());
+        Assert.Equal(
+            new[] { AuroraGrand.Saffron, AuroraGrand.HarbourGrill, AuroraGrand.LobbyBarVenue, AuroraGrand.RiverLounge, AuroraGrand.InRoomDining }.Order(),
+            restaurants.Restaurants.Select(restaurant => restaurant.Source.Id).Order());
         MenuEntry dinner = Assert.Single(saffron.Menus);
         Assert.Equal(AuroraGrand.SaffronDinner, dinner.Source.Id);
-        Assert.Equal([AuroraGrand.PaneerTikka, AuroraGrand.VegetableBiryani, AuroraGrand.TarkaDal, AuroraGrand.MangoKulfi], dinner.Items.Select(item => item.ItemId));
+        Assert.Equal([AuroraGrand.PaneerTikka, AuroraGrand.VegetableBiryani, AuroraGrand.TarkaDal, AuroraGrand.MangoKulfi], dinner.Items.Take(4).Select(item => item.ItemId));
+        Assert.DoesNotContain(dinner.Items, item => item.ItemId == AuroraGrand.LambRoganJosh);
     }
 
     [Fact]
@@ -136,7 +139,7 @@ public sealed class AuroraGrandSeedTests : IAsyncDisposable
         Assert.Contains(auditBefore, audit => (audit.Action, audit.Outcome, audit.Actor, audit.PropertyId)
             == ("Property.Create", AuditOutcome.Succeeded, new Actor(ActorType.System, "reference-data-seed"), AuroraGrand.PropertyId));
         Assert.Contains(auditBefore, audit => (audit.Action, audit.TargetId) == ("Menu.Create", AuroraGrand.SaffronDinner.ToString()));
-        Assert.Equal((0, 95), (again.Created, again.Existing));
+        Assert.Equal((0, 155), (again.Created, again.Existing));
         Assert.Equal(StayImportOutcome.Unchanged, Assert.Single(again.StayImport.Imported).Outcome);
         Assert.Equal(auditBefore.Count, (await api.AuditAsync(Tenant, Cancellation)).Count);
         Assert.Equal(eventsBefore, (await api.EventsAsync(Tenant, Cancellation)).Count);

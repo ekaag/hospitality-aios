@@ -155,6 +155,7 @@ describe("Stay", () => {
     const { state, client } = hotel();
     render(<Stay client={client} token="t" persona="guest-alex" hotel="Venta Pillar" newId={() => "id-1"} connect={hub().connect} />);
 
+    fireEvent.click(screen.getByRole("button", { name: "The Gym" }));
     const ask = screen.getByRole("button", { name: "When is the gym open?" });
     expect(ask).toHaveProperty("disabled", true);
     await waitFor(() => expect(ask).toHaveProperty("disabled", false));

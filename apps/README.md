@@ -9,7 +9,6 @@ React + TypeScript + Vite apps over the HospitalityOS API, in one pnpm workspace
 | `admin-web` | The property's configuration, integrations, and the AI trace viewer (J4); managers read, administrators also edit | Admin, Manager | http://localhost:5175 |
 | `packages/api-client` | The typed API client, generated from `openapi.json` | | |
 | `packages/dev-auth` | The local "sign in as" picker | | |
-| `packages/theme` | The Venta Pillar's look: colours, type, controls, masthead, and photo credits | | |
 | `packages/realtime` | Live updates: `useRealtime` over the API's SignalR hub | | |
 | `packages/theme` | The look: colours, type, controls, masthead, the hotels' halls and palettes, the hotel picker, and photo credits | | |
 

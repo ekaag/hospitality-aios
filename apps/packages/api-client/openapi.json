@@ -81,6 +81,41 @@
         ]
       }
     },
+    "/api/v1/stay/guide": {
+      "get": {
+        "tags": [
+          "Stays"
+        ],
+        "operationId": "Stay.GetGuide",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestGuideResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed; the problem says why.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/capabilities": {
       "get": {
         "tags": [
@@ -6211,6 +6246,30 @@
         },
         "description": "How a grounded answer's replies were checked."
       },
+      "GuestGuideResponse": {
+        "required": [
+          "localNow",
+          "places",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "localNow": {
+            "type": "string",
+            "description": "The hotel's local time.",
+            "format": "date-time"
+          },
+          "places": {
+            "description": "Its amenities, then its restaurants and bars, each by name.",
+            "$ref": "#/components/schemas/ValueListOfGuidePlace"
+          },
+          "events": {
+            "description": "What is on now and next, earliest first.",
+            "$ref": "#/components/schemas/ValueListOfGuideEvent"
+          }
+        },
+        "description": "The guest's hotel, place by place, as its records describe it today."
+      },
       "GuestId": {
         "type": "string",
         "format": "uuid"
@@ -6393,6 +6452,263 @@
           }
         },
         "description": "The guest's own stay, as the guest app shows it: which hotel, which room, and when."
+      },
+      "GuideDish": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "category",
+          "dietary"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The menu item.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Description."
+          },
+          "price": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Price; absent when none is listed.",
+                "$ref": "#/components/schemas/Money"
+              }
+            ]
+          },
+          "category": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The part of the menu it is in."
+          },
+          "dietary": {
+            "description": "Dietary tags.",
+            "$ref": "#/components/schemas/ValueListOfDietaryTag"
+          }
+        },
+        "description": "A dish or drink in the guest's guide."
+      },
+      "GuideEvent": {
+        "required": [
+          "id",
+          "title",
+          "description",
+          "localStart",
+          "localEnd",
+          "location",
+          "price",
+          "bookingRequired"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The event.",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title."
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Description."
+          },
+          "localStart": {
+            "type": "string",
+            "description": "When it starts, in the hotel's local time.",
+            "format": "date-time"
+          },
+          "localEnd": {
+            "type": "string",
+            "description": "When it ends, in the hotel's local time.",
+            "format": "date-time"
+          },
+          "location": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name of the space it is in."
+          },
+          "price": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Price per person; absent when none is listed.",
+                "$ref": "#/components/schemas/Money"
+              }
+            ]
+          },
+          "bookingRequired": {
+            "type": "boolean",
+            "description": "Whether it must be booked."
+          }
+        },
+        "description": "Something on at the hotel, in the guest's guide."
+      },
+      "GuideHours": {
+        "required": [
+          "periods",
+          "note",
+          "isOpenNow"
+        ],
+        "type": "object",
+        "properties": {
+          "periods": {
+            "description": "When it opens and closes; none when it is closed all day.",
+            "$ref": "#/components/schemas/ValueListOfOpeningPeriod"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why today differs, e.g. `Christmas Day hours`."
+          },
+          "isOpenNow": {
+            "type": "boolean",
+            "description": "Whether it is open right now."
+          }
+        },
+        "description": "A place's hours today, in the hotel's local time."
+      },
+      "GuideMenu": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "dishes"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The menu.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Description, such as when it is served."
+          },
+          "dishes": {
+            "description": "The dishes available now, in menu order.",
+            "$ref": "#/components/schemas/ValueListOfGuideDish"
+          }
+        },
+        "description": "A menu in the guest's guide."
+      },
+      "GuidePlace": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "location",
+          "directions",
+          "hoursToday",
+          "policies",
+          "menus"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The amenity or restaurant.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Description."
+          },
+          "location": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name of the space it is in."
+          },
+          "directions": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How to get there."
+          },
+          "hoursToday": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Today's hours; absent when none are recorded, which does not mean closed.",
+                "$ref": "#/components/schemas/GuideHours"
+              }
+            ]
+          },
+          "policies": {
+            "description": "The rules for this place in effect today.",
+            "$ref": "#/components/schemas/ValueListOfGuidePolicy"
+          },
+          "menus": {
+            "description": "Its menus; none for an amenity.",
+            "$ref": "#/components/schemas/ValueListOfGuideMenu"
+          }
+        },
+        "description": "An amenity, restaurant, or bar in the guest's guide."
+      },
+      "GuidePolicy": {
+        "required": [
+          "title",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title."
+          },
+          "content": {
+            "type": "string",
+            "description": "The rule, as the hotel words it."
+          }
+        },
+        "description": "A rule for a place in the guest's guide."
       },
       "HoursClosure": {
         "type": "object",
@@ -6910,6 +7226,26 @@
           }
         },
         "description": "Open from Opens to Closes, property-local. Closing at or before opening means\nit ends the next day (`18:00` to `02:00`); `00:00` to `00:00` means all day."
+      },
+      "OpeningPeriod": {
+        "required": [
+          "start",
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "Opens (property-local).",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "description": "Closes (property-local).",
+            "format": "date-time"
+          }
+        },
+        "description": "One period of opening, in property-local time; it may end the next day."
       },
       "OperatingHoursResponse": {
         "required": [
@@ -8831,6 +9167,36 @@
           "$ref": "#/components/schemas/FlowEvent"
         }
       },
+      "ValueListOfGuideDish": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GuideDish"
+        }
+      },
+      "ValueListOfGuideEvent": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GuideEvent"
+        }
+      },
+      "ValueListOfGuideMenu": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GuideMenu"
+        }
+      },
+      "ValueListOfGuidePlace": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GuidePlace"
+        }
+      },
+      "ValueListOfGuidePolicy": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GuidePolicy"
+        }
+      },
       "ValueListOfHoursClosure": {
         "type": "array",
         "items": {
@@ -8865,6 +9231,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ModelCall"
+        }
+      },
+      "ValueListOfOpeningPeriod": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OpeningPeriod"
         }
       },
       "ValueListOfPortBindingResponse": {

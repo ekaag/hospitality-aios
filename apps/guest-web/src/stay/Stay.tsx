@@ -3,6 +3,7 @@ import { useRealtime, type Connect } from "@hospitalityos/realtime";
 import { Hero } from "@hospitalityos/theme";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Discover } from "../home/Discover";
+import { useGuide } from "../home/useGuide";
 import { Chat, type Message, type Pending } from "./Chat";
 import { rememberConversation, rememberedConversation } from "./conversation";
 import { Requests, type GuestRequest } from "./Requests";
@@ -34,6 +35,7 @@ export function Stay({ client, token, persona, newId = () => crypto.randomUUID()
   const [requests, setRequests] = useState<GuestRequest[]>([]);
   const [problem, setProblem] = useState<string | undefined>();
   const chat = useRef<HTMLDivElement>(null);
+  const guide = useGuide(client);
 
   // The conversation the guest was in, if it is still open; otherwise a new one.
   useEffect(() => {
@@ -144,7 +146,7 @@ export function Stay({ client, token, persona, newId = () => crypto.randomUUID()
         />
         <Requests requests={requests} />
       </div>
-      <Discover hotel={hotel} onAsk={ask} ready={conversation !== undefined} />
+      <Discover hotel={hotel} guide={guide} onAsk={ask} ready={conversation !== undefined} />
     </>
   );
 }

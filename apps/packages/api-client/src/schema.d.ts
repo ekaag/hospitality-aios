@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/stay/guide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["Stay.GetGuide"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/capabilities": {
         parameters: {
             query?: never;
@@ -1816,6 +1832,18 @@ export interface components {
             /** @description Each reply's verdict, in order; a rejected reply may be followed by a corrected one. */
             replies: components["schemas"]["ValueListOfReplyVerdict"];
         };
+        /** @description The guest's hotel, place by place, as its records describe it today. */
+        GuestGuideResponse: {
+            /**
+             * Format: date-time
+             * @description The hotel's local time.
+             */
+            localNow: string;
+            /** @description Its amenities, then its restaurants and bars, each by name. */
+            places: components["schemas"]["ValueListOfGuidePlace"];
+            /** @description What is on now and next, earliest first. */
+            events: components["schemas"]["ValueListOfGuideEvent"];
+        };
         /** Format: uuid */
         GuestId: string;
         /**
@@ -1900,6 +1928,101 @@ export interface components {
              * @description The departure date.
              */
             departure: string;
+        };
+        /** @description A dish or drink in the guest's guide. */
+        GuideDish: {
+            /**
+             * Format: uuid
+             * @description The menu item.
+             */
+            id: string;
+            /** @description Name. */
+            name: string;
+            /** @description Description. */
+            description: null | string;
+            price: null | components["schemas"]["Money"];
+            /** @description The part of the menu it is in. */
+            category: null | string;
+            /** @description Dietary tags. */
+            dietary: components["schemas"]["ValueListOfDietaryTag"];
+        };
+        /** @description Something on at the hotel, in the guest's guide. */
+        GuideEvent: {
+            /**
+             * Format: uuid
+             * @description The event.
+             */
+            id: string;
+            /** @description Title. */
+            title: string;
+            /** @description Description. */
+            description: null | string;
+            /**
+             * Format: date-time
+             * @description When it starts, in the hotel's local time.
+             */
+            localStart: string;
+            /**
+             * Format: date-time
+             * @description When it ends, in the hotel's local time.
+             */
+            localEnd: string;
+            /** @description The name of the space it is in. */
+            location: null | string;
+            price: null | components["schemas"]["Money"];
+            /** @description Whether it must be booked. */
+            bookingRequired: boolean;
+        };
+        /** @description A place's hours today, in the hotel's local time. */
+        GuideHours: {
+            /** @description When it opens and closes; none when it is closed all day. */
+            periods: components["schemas"]["ValueListOfOpeningPeriod"];
+            /** @description Why today differs, e.g. `Christmas Day hours`. */
+            note: null | string;
+            /** @description Whether it is open right now. */
+            isOpenNow: boolean;
+        };
+        /** @description A menu in the guest's guide. */
+        GuideMenu: {
+            /**
+             * Format: uuid
+             * @description The menu.
+             */
+            id: string;
+            /** @description Name. */
+            name: string;
+            /** @description Description, such as when it is served. */
+            description: null | string;
+            /** @description The dishes available now, in menu order. */
+            dishes: components["schemas"]["ValueListOfGuideDish"];
+        };
+        /** @description An amenity, restaurant, or bar in the guest's guide. */
+        GuidePlace: {
+            /**
+             * Format: uuid
+             * @description The amenity or restaurant.
+             */
+            id: string;
+            /** @description Name. */
+            name: string;
+            /** @description Description. */
+            description: null | string;
+            /** @description The name of the space it is in. */
+            location: null | string;
+            /** @description How to get there. */
+            directions: null | string;
+            hoursToday: null | components["schemas"]["GuideHours"];
+            /** @description The rules for this place in effect today. */
+            policies: components["schemas"]["ValueListOfGuidePolicy"];
+            /** @description Its menus; none for an amenity. */
+            menus: components["schemas"]["ValueListOfGuideMenu"];
+        };
+        /** @description A rule for a place in the guest's guide. */
+        GuidePolicy: {
+            /** @description Title. */
+            title: string;
+            /** @description The rule, as the hotel words it. */
+            content: string;
         };
         /**
          * @description Closed on every date from From to To, whatever the weekly hours or overrides
@@ -2116,6 +2239,19 @@ export interface components {
              * @description Closing time; required.
              */
             closes?: null | string;
+        };
+        /** @description One period of opening, in property-local time; it may end the next day. */
+        OpeningPeriod: {
+            /**
+             * Format: date-time
+             * @description Opens (property-local).
+             */
+            start: string;
+            /**
+             * Format: date-time
+             * @description Closes (property-local).
+             */
+            end: string;
         };
         /**
          * @description An operating hours record, normalized: days in week order, intervals by opening time, overrides by date, closures
@@ -2908,12 +3044,18 @@ export interface components {
         ValueListOfConnectorResponse: components["schemas"]["ConnectorResponse"][];
         ValueListOfDietaryTag: components["schemas"]["DietaryTag"][];
         ValueListOfFlowEvent: components["schemas"]["FlowEvent"][];
+        ValueListOfGuideDish: components["schemas"]["GuideDish"][];
+        ValueListOfGuideEvent: components["schemas"]["GuideEvent"][];
+        ValueListOfGuideMenu: components["schemas"]["GuideMenu"][];
+        ValueListOfGuidePlace: components["schemas"]["GuidePlace"][];
+        ValueListOfGuidePolicy: components["schemas"]["GuidePolicy"][];
         ValueListOfHoursClosure: components["schemas"]["HoursClosure"][];
         ValueListOfHoursOverride: components["schemas"]["HoursOverride"][];
         ValueListOfInferenceTaskResponse: components["schemas"]["InferenceTaskResponse"][];
         ValueListOfMenuItemResponse: components["schemas"]["MenuItemResponse"][];
         ValueListOfModelAttempt: components["schemas"]["ModelAttempt"][];
         ValueListOfModelCall: components["schemas"]["ModelCall"][];
+        ValueListOfOpeningPeriod: components["schemas"]["OpeningPeriod"][];
         ValueListOfPortBindingResponse: components["schemas"]["PortBindingResponse"][];
         ValueListOfReplyVerdict: components["schemas"]["ReplyVerdict"][];
         ValueListOfServiceItemResponse: components["schemas"]["ServiceItemResponse"][];
@@ -3050,6 +3192,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GuestStayResponse"];
+                };
+            };
+            /** @description The request failed; the problem says why. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "Stay.GetGuide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestGuideResponse"];
                 };
             };
             /** @description The request failed; the problem says why. */

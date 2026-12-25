@@ -46,11 +46,12 @@ public sealed class MysoreGrandSeedTests : IAsyncDisposable
         IReadOnlyList<MenuResponse>? menus = await manager.GetFromJsonAsync<IReadOnlyList<MenuResponse>>(
             $"/api/v1/menus?restaurantId={MysoreGrand.Ambari}", ContractJson.Options, Cancellation);
 
-        MenuResponse dinner = Assert.Single(menus!);
+        Assert.Equal(["Banana-leaf lunch", "Breakfast", "Dinner"], menus!.Select(menu => menu.Name).Order());
+        MenuResponse dinner = Assert.Single(menus!, menu => menu.Id == MysoreGrand.AmbariDinner);
         Assert.Equal((MysoreGrand.AmbariDinner, MysoreGrand.PropertyId), (dinner.Id, dinner.PropertyId));
         Assert.Equal(
             [MysoreGrand.MysoreMasalaDosa, MysoreGrand.BisiBeleBath, MysoreGrand.ChickenGheeRoast, MysoreGrand.MysorePak, MysoreGrand.FilterCoffee],
-            dinner.Items.Select(item => item.Id));
+            dinner.Items.Take(5).Select(item => item.Id));
         Assert.All(dinner.Items, item => Assert.Equal("INR", item.Price?.CurrencyCode));
     }
 

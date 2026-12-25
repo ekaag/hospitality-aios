@@ -76,6 +76,9 @@ internal sealed class MysoreGrandProperty(
         await SpaceAsync(MysoreGrand.Floor2, MysoreGrand.PalaceWing, "Floor 2", SpaceKind.Floor, null, cancellationToken).ConfigureAwait(false);
         await SpaceAsync(MysoreGrand.AmbariDiningRoom, MysoreGrand.PalaceWing, "Ambari Dining Room", SpaceKind.Area, "Ground floor, at the end of Durbar Hall.", cancellationToken).ConfigureAwait(false);
         await SpaceAsync(MysoreGrand.RoofTerrace, MysoreGrand.PalaceWing, "Roof Terrace", SpaceKind.Outdoor, "Take the lift to R; the terrace faces Chamundi Hill.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(MysoreGrand.GymPavilion, MysoreGrand.GardenLevel, "Gym Pavilion", SpaceKind.Area, "Garden level, to the left of the courtyard arches.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(MysoreGrand.LibrarySpace, MysoreGrand.PalaceWing, "Royal Library", SpaceKind.Area, "First floor, at the head of the marble staircase.", cancellationToken).ConfigureAwait(false);
+        await SpaceAsync(MysoreGrand.ToyRoomSpace, MysoreGrand.GardenLevel, "Toy Room", SpaceKind.Area, "Garden level, beside the pool.", cancellationToken).ConfigureAwait(false);
         await SpaceAsync(MysoreGrand.Room210Space, MysoreGrand.Floor2, "Room 210", SpaceKind.Room, null, cancellationToken).ConfigureAwait(false);
         await SpaceAsync(MysoreGrand.Room214Space, MysoreGrand.Floor2, "Room 214", SpaceKind.Room, null, cancellationToken).ConfigureAwait(false);
     }
@@ -94,6 +97,11 @@ internal sealed class MysoreGrandProperty(
             MysoreGrand.MaharajaSuite,
             () => accommodations.GetTypeAsync(MysoreGrand.MaharajaSuite, cancellationToken),
             () => accommodations.CreateTypeAsync(new CreateAccommodationTypeRequest(MysoreGrand.PropertyId, "Maharaja Suite", 2, "King bed, carved rosewood, palace-garden view."), cancellationToken)).ConfigureAwait(false);
+        await steps.EnsureAsync(
+            "room type Palace Room",
+            MysoreGrand.PalaceRoom,
+            () => accommodations.GetTypeAsync(MysoreGrand.PalaceRoom, cancellationToken),
+            () => accommodations.CreateTypeAsync(new CreateAccommodationTypeRequest(MysoreGrand.PropertyId, "Palace Room", 2, "King bed, courtyard view, block-printed cottons."), cancellationToken)).ConfigureAwait(false);
         await RoomAsync(MysoreGrand.Room210, MysoreGrand.Room210Space, "210", cancellationToken).ConfigureAwait(false);
         await RoomAsync(MysoreGrand.Room214, MysoreGrand.Room214Space, "214", cancellationToken).ConfigureAwait(false);
     }
@@ -111,16 +119,30 @@ internal sealed class MysoreGrandProperty(
             "Mysore Grand amenity Courtyard Pool",
             MysoreGrand.Pool,
             () => amenities.GetAsync(MysoreGrand.Pool, cancellationToken),
-            () => amenities.CreateAsync(new CreateAmenityRequest(MysoreGrand.PropertyId, "Courtyard Pool", AmenityCategory.Pool, "Open-air pool in the palace courtyard, shaded by frangipani.", MysoreGrand.Courtyard), cancellationToken)).ConfigureAwait(false);
+            () => amenities.CreateAsync(new CreateAmenityRequest(MysoreGrand.PropertyId, "Courtyard Pool", AmenityCategory.Pool, "Open-air pool in the palace courtyard, 20 metres long, shaded by frangipani, with day beds and towels at the poolside.", MysoreGrand.Courtyard), cancellationToken)).ConfigureAwait(false);
         await steps.EnsureAsync(
             "Mysore Grand amenity Ayurveda Spa",
             MysoreGrand.Spa,
             () => amenities.GetAsync(MysoreGrand.Spa, cancellationToken),
-            () => amenities.CreateAsync(new CreateAmenityRequest(MysoreGrand.PropertyId, "Ayurveda Spa", AmenityCategory.Spa, "Abhyanga oil massage, shirodhara, and steam.", MysoreGrand.SpaPavilion), cancellationToken)).ConfigureAwait(false);
+            () => amenities.CreateAsync(new CreateAmenityRequest(MysoreGrand.PropertyId, "Ayurveda Spa", AmenityCategory.Spa, "Abhyanga oil massage, shirodhara, and herbal steam in four treatment rooms. A 60-minute abhyanga is INR 3,500 and a 45-minute shirodhara is INR 4,000.", MysoreGrand.SpaPavilion), cancellationToken)).ConfigureAwait(false);
 
         await HoursAsync("Mysore Grand pool hours", MysoreGrand.PoolHours, new SubjectReference(SubjectKind.Amenity, MysoreGrand.Pool), SeedHours.Daily(new OpeningInterval(new TimeOnly(6, 30), new TimeOnly(20, 0))), cancellationToken).ConfigureAwait(false);
         await HoursAsync("Mysore Grand spa hours", MysoreGrand.SpaHours, new SubjectReference(SubjectKind.Amenity, MysoreGrand.Spa), SeedHours.Daily(new OpeningInterval(new TimeOnly(9, 0), new TimeOnly(21, 0))), cancellationToken).ConfigureAwait(false);
+
+        await AmenityAsync(MysoreGrand.Gym, "Gym", AmenityCategory.Fitness, "Treadmills, cross-trainers, free weights, and traditional Indian clubs. Towels and water are provided.", MysoreGrand.GymPavilion, cancellationToken).ConfigureAwait(false);
+        await AmenityAsync(MysoreGrand.Library, "Royal Library", AmenityCategory.Recreation, "Books on the Wodeyars and Mysore painting, with chess tables and deep armchairs.", MysoreGrand.LibrarySpace, cancellationToken).ConfigureAwait(false);
+        await AmenityAsync(MysoreGrand.ToyRoom, "Toy Room", AmenityCategory.Family, "Lacquered wooden toys from Channapatna, puzzles, and picture books, for ages 3 to 10.", MysoreGrand.ToyRoomSpace, cancellationToken).ConfigureAwait(false);
+        await HoursAsync("Mysore Grand Gym hours", MysoreGrand.GymHours, new SubjectReference(SubjectKind.Amenity, MysoreGrand.Gym), SeedHours.Daily(new OpeningInterval(new TimeOnly(5, 30), new TimeOnly(22, 0))), cancellationToken).ConfigureAwait(false);
+        await HoursAsync("Mysore Grand Royal Library hours", MysoreGrand.LibraryHours, new SubjectReference(SubjectKind.Amenity, MysoreGrand.Library), SeedHours.Daily(new OpeningInterval(new TimeOnly(8, 0), new TimeOnly(22, 0))), cancellationToken).ConfigureAwait(false);
+        await HoursAsync("Mysore Grand Toy Room hours", MysoreGrand.ToyRoomHours, new SubjectReference(SubjectKind.Amenity, MysoreGrand.ToyRoom), SeedHours.Daily(new OpeningInterval(new TimeOnly(9, 0), new TimeOnly(19, 0))), cancellationToken).ConfigureAwait(false);
     }
+
+    private Task<AmenityResponse> AmenityAsync(Guid id, string name, AmenityCategory category, string description, SpaceId location, CancellationToken cancellationToken) =>
+        steps.EnsureAsync(
+            $"Mysore Grand amenity {name}",
+            id,
+            () => amenities.GetAsync(id, cancellationToken),
+            () => amenities.CreateAsync(new CreateAmenityRequest(MysoreGrand.PropertyId, name, category, description, location), cancellationToken));
 
     private Task HoursAsync(string record, Guid id, SubjectReference subject, ValueList<WeeklyHours> weekly, CancellationToken cancellationToken) =>
         SeedHours.EnsureAsync(steps, hours, MysoreGrand.PropertyId, record, id, subject, weekly, [], cancellationToken);
@@ -162,6 +184,9 @@ internal sealed class MysoreGrandProperty(
             "Smart casual in Durbar Hall after 19:00; shoulders covered for the Carnatic music evenings.",
             null,
             cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(MysoreGrand.SpaPolicy, PolicyType.AgeRestriction, "Spa treatments", "Treatments are for guests aged 16 and over. Please arrive 15 minutes early, and tell the therapist about allergies or pregnancy.", new SubjectReference(SubjectKind.Amenity, MysoreGrand.Spa), cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(MysoreGrand.GymAgePolicy, PolicyType.AgeRestriction, "Who can use the gym", "Guests must be 14 or over; under-16s need an adult with them.", new SubjectReference(SubjectKind.Amenity, MysoreGrand.Gym), cancellationToken).ConfigureAwait(false);
+        await PolicyAsync(MysoreGrand.ToyRoomPolicy, PolicyType.Children, "Children in the toy room", "Children must have an adult with them.", new SubjectReference(SubjectKind.Amenity, MysoreGrand.ToyRoom), cancellationToken).ConfigureAwait(false);
     }
 
     private async Task PolicyAsync(Guid id, PolicyType type, string title, string text, SubjectReference? appliesTo, CancellationToken cancellationToken)
@@ -211,6 +236,8 @@ internal sealed class MysoreGrandProperty(
                 + "The roof terrace has the best view; the concierge runs a guided walk on illumination nights.",
             ["palace", "illumination", "dasara"],
             cancellationToken).ConfigureAwait(false);
+        await ContentAsync(MysoreGrand.BreakfastContent, ContentType.Faq, "Where is breakfast?", "Breakfast is served at Ambari, at the end of Durbar Hall, from 07:00 to 10:30. In-Room Dining brings it to you from 06:30.", ["breakfast"], cancellationToken).ConfigureAwait(false);
+        await ContentAsync(MysoreGrand.ShoppingContent, ContentType.Other, "Silk and sandalwood", "Devaraja Market, for flowers, spices, and sandalwood, is 10 minutes on foot. The concierge can arrange a car to the silk weaving factory.", ["shopping", "silk", "market"], cancellationToken).ConfigureAwait(false);
     }
 
     private async Task ContentAsync(Guid id, ContentType type, string title, string body, ValueList<string> tags, CancellationToken cancellationToken)

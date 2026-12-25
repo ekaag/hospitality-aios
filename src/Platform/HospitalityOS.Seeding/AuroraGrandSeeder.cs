@@ -28,6 +28,7 @@ internal sealed class AuroraGrandSeeder(
 
         await property.SeedAsync(localToday, cancellationToken).ConfigureAwait(false);
         await offerings.SeedAsync(localToday, cancellationToken).ConfigureAwait(false);
+        await property.SeedDiningPoliciesAsync(cancellationToken).ConfigureAwait(false);
         StayImportReport stayImport = await guests.SeedAsync(localToday, cancellationToken).ConfigureAwait(false);
 
         // The second property, in the same tenant; its guest has no PMS reservation, so there is no stay import.

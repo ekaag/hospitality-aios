@@ -293,10 +293,138 @@ public static class MysoreGrand
     public static StayContextId AnanyaStay { get; } = new(Id(201));
 
     /// <summary>
+    /// Gym Pavilion.
+    /// </summary>
+    public static SpaceId GymPavilion { get; } = new(Id(19));
+
+    /// <summary>
+    /// Royal Library.
+    /// </summary>
+    public static SpaceId LibrarySpace { get; } = new(Id(21));
+
+    /// <summary>
+    /// Toy Room.
+    /// </summary>
+    public static SpaceId ToyRoomSpace { get; } = new(Id(22));
+
+    /// <summary>
+    /// The Palace Room room type.
+    /// </summary>
+    public static Guid PalaceRoom { get; } = Id(23);
+
+    /// <summary>
+    /// Gym.
+    /// </summary>
+    public static Guid Gym { get; } = Id(32);
+
+    /// <summary>
+    /// Gym: opening hours.
+    /// </summary>
+    public static Guid GymHours { get; } = Id(332);
+
+    /// <summary>
+    /// Royal Library.
+    /// </summary>
+    public static Guid Library { get; } = Id(33);
+
+    /// <summary>
+    /// Royal Library: opening hours.
+    /// </summary>
+    public static Guid LibraryHours { get; } = Id(333);
+
+    /// <summary>
+    /// Toy Room.
+    /// </summary>
+    public static Guid ToyRoom { get; } = Id(34);
+
+    /// <summary>
+    /// Toy Room: opening hours.
+    /// </summary>
+    public static Guid ToyRoomHours { get; } = Id(334);
+
+    /// <summary>
+    /// Ambavilas Lounge.
+    /// </summary>
+    public static Guid AmbavilasLoungeVenue { get; } = Id(72);
+
+    /// <summary>
+    /// Ambavilas Lounge: opening hours.
+    /// </summary>
+    public static Guid AmbavilasLoungeVenueHours { get; } = Id(372);
+
+    /// <summary>
+    /// In-Room Dining.
+    /// </summary>
+    public static Guid InRoomDining { get; } = Id(73);
+
+    /// <summary>
+    /// In-Room Dining: opening hours.
+    /// </summary>
+    public static Guid InRoomDiningHours { get; } = Id(373);
+
+    /// <summary>
+    /// Spa treatments.
+    /// </summary>
+    public static Guid SpaPolicy { get; } = Id(55);
+
+    /// <summary>
+    /// Who can use the gym.
+    /// </summary>
+    public static Guid GymAgePolicy { get; } = Id(56);
+
+    /// <summary>
+    /// Children in the toy room.
+    /// </summary>
+    public static Guid ToyRoomPolicy { get; } = Id(57);
+
+    /// <summary>
+    /// Where is breakfast?.
+    /// </summary>
+    public static Guid BreakfastContent { get; } = Id(64);
+
+    /// <summary>
+    /// Silk and sandalwood.
+    /// </summary>
+    public static Guid ShoppingContent { get; } = Id(65);
+
+    /// <summary>
+    /// The breakfast menu, its dishes numbered from 820.
+    /// </summary>
+    public static Guid AmbariBreakfast { get; } = Id(82);
+
+    /// <summary>
+    /// The banana-leaf lunch menu, its dishes numbered from 830.
+    /// </summary>
+    public static Guid AmbariLunch { get; } = Id(83);
+
+    /// <summary>
+    /// The high tea and drinks menu, its dishes numbered from 840.
+    /// </summary>
+    public static Guid LoungeMenu { get; } = Id(84);
+
+    /// <summary>
+    /// The all day menu, its dishes numbered from 850.
+    /// </summary>
+    public static Guid InRoomMenu { get; } = Id(85);
+
+    /// <summary>
+    /// Silk weaving visit.
+    /// </summary>
+    public static Guid SilkVisit { get; } = Id(94);
+
+    /// <summary>
+    /// Mysore cooking class.
+    /// </summary>
+    public static Guid CookingClass { get; } = Id(95);
+
+    /// <summary>
     /// The property's calendar date at <paramref name="now"/>.
     /// </summary>
     public static DateOnly LocalToday(DateTimeOffset now) =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, TimeZoneInfo.FindSystemTimeZoneById(TimeZone)).DateTime);
+
+    // A dish the seed refers to only by its place on the menu.
+    internal static Guid Dish(int number) => Id(number);
 
     private static Guid Id(int number) => Guid.Parse($"ab000000-0000-4000-8000-{number.ToString("D12", CultureInfo.InvariantCulture)}", CultureInfo.InvariantCulture);
 }
