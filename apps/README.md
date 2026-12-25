@@ -9,21 +9,28 @@ React + TypeScript + Vite apps over the HospitalityOS API, in one pnpm workspace
 | `admin-web` | The property's configuration, integrations, and the AI trace viewer (J4); managers read, administrators also edit | Admin, Manager | http://localhost:5175 |
 | `packages/api-client` | The typed API client, generated from `openapi.json` | | |
 | `packages/dev-auth` | The local "sign in as" picker | | |
+| `packages/theme` | The Venta Pillar's look: colours, type, controls, masthead, and photo credits | | |
 | `packages/realtime` | Live updates: `useRealtime` over the API's SignalR hub | | |
 
 Apps never import from each other; shared code lives in `packages/` (solution-structure.md §7).
 
 ## Run locally
 
-1. Start the API with its launch profile, which seeds the Aurora Grand and turns dev tokens on:
+1. Start the API with its launch profile, which seeds the reference hotel (Venta Pillar; `AuroraGrand` in code) and turns dev tokens on:
    `dotnet run --project src/Hosts/HospitalityOS.Api --launch-profile HospitalityOS.Api` (http://localhost:5080).
 2. In `apps/`: `pnpm install`, then `pnpm --filter @hospitalityos/staff-web dev` (or `guest-web`, `admin-web`).
 
 Each dev server proxies `/api` (and `guest-web` and `staff-web` also `/hubs`, the live updates) to the API; set `HOSPITALITYOS_API_URL` in an app's `.env.local` to use another one.
 
-The launch profile also has the Fake models play a script for the Aurora Grand, so without a model provider the guest chat answers questions about the pool, gym, children, check-out, pets, smoking, Wi-Fi, parking, dining, and tonight's events, and turns requests ("two towels", "a pillow", "the air con is not working") into work on the staff board. Anything else gets "I don't have confirmed information", and so do status questions in the chat (the requests panel shows where each is).
+The launch profile also has the Fake models play a script for Venta Pillar, so without a model provider the guest chat answers questions about the pool, gym, children, check-out, pets, smoking, Wi-Fi, parking, dining, and tonight's events, and turns requests ("two towels", "a pillow", "the air con is not working") into work on the staff board. Anything else gets "I don't have confirmed information", and so do status questions in the chat (the requests panel shows where each is).
 
 If a page stays blank after dependencies change, restart its dev server with `--force` (`pnpm --filter @hospitalityos/staff-web exec vite --force`), which rebuilds Vite's dependency cache.
+
+## Photos
+
+The guest home page's photos are in `guest-web/src/home/photos`, each with its author, source, and licence in
+`photos.ts`; the hall behind every welcome is `packages/theme/src/hero.jpg`. They are CC0 or Creative Commons stock, so the
+"Photo credits" at the foot of the page must stay for as long as they are used. To use the hotel's own, replace a file and its entry.
 
 ## Signing in
 
@@ -52,7 +59,7 @@ CI checks both steps were done.
 
 `e2e/` plays the Phase 1 demo script (spec §43) through the real guest and staff apps against the real API: Alex asks
 about the pool, the gym policy, vegetarian food, and tonight's events, then asks for two towels; housekeeping sees
-"Room 412", accepts, starts, and completes it; Alex is told. The API runs with the Aurora Grand seeded, the Fake models
+"Room 412", accepts, starts, and completes it; Alex is told. The API runs with Venta Pillar seeded, the Fake models
 playing their local script, dev sign-in, and a demo clock (`Demo:Clock:Start`, Development only) set to 17:00 UTC today,
 so tonight's events are always ahead.
 

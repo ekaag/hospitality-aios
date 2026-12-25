@@ -72,9 +72,11 @@ export function Board({ client, token, propertyId, oversees }: BoardProps) {
       </nav>
       {problem && <p role="alert">{problem}</p>}
       {work[view]?.length === 0 && <p>{empty(view)}</p>}
-      {work[view]?.map((item) => (
-        <WorkCard key={item.id} item={item} roster={roster} onStep={step} />
-      ))}
+      <div className="cards">
+        {work[view]?.map((item) => (
+          <WorkCard key={item.id} item={item} roster={roster} onStep={step} />
+        ))}
+      </div>
     </section>
   );
 }

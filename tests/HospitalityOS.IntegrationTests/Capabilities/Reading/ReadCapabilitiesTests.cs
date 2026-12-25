@@ -58,7 +58,7 @@ public sealed class ReadCapabilitiesTests : IAsyncLifetime
         GetPropertyOutput output = await ReadAsync<GetPropertyOutput>("Property.GetProperty", new { propertyId = aurora.PropertyId });
 
         Assert.Equal(
-            (new SourceReference("Property", aurora.PropertyId.Value, 1), "Aurora Grand", "Europe/London", AuroraGrand.LocalNow, "London", "+44 20 7946 0000"),
+            (new SourceReference("Property", aurora.PropertyId.Value, 1), "Venta Pillar", "Europe/London", AuroraGrand.LocalNow, "London", "+44 20 7946 0000"),
             (output.Source, output.Name, output.TimeZone, output.LocalNow, output.Address.City, output.ContactPhone));
         Assert.Equal(
             [("Gym", aurora.Gym.Id.Value, AmenityCategory.Fitness), ("Pool", aurora.Pool.Id.Value, AmenityCategory.Pool)],

@@ -1,6 +1,7 @@
 import { createApiClient, type ApiClient } from "@hospitalityos/api-client";
 import { DevSignIn, useDevSession, type DevSession } from "@hospitalityos/dev-auth";
 import { entraProvider, readSignInConfig, StaffSignIn } from "@hospitalityos/sign-in";
+import { heroCredit, Masthead, PhotoCredits } from "@hospitalityos/theme";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Admin } from "./admin/Admin";
 
@@ -25,22 +26,27 @@ export function App() {
 
   return (
     <>
-      <header>
-        <h1>HospitalityOS · Admin</h1>
-        {session && (
-          <p>
-            {session.persona.displayName} ({session.persona.role}){" "}
-            <button type="button" onClick={signOutEverywhere}>
-              Sign out
-            </button>
-          </p>
-        )}
-      </header>
-      <main>{session ? <Signed client={client} session={session} /> : provider ? (
-          <StaffSignIn provider={provider} roles={roles} onSignedIn={signIn} />
-        ) : (
-          <DevSignIn client={client} roles={roles} onSignedIn={signIn} />
-        )}</main>
+      <Masthead area="Admin" user={session && { name: session.persona.displayName, role: session.persona.role }} onSignOut={signOutEverywhere} />
+      {session ? (
+        <main className="workspace">
+          <Signed client={client} session={session} />
+        </main>
+      ) : (
+        <>
+          <main className="hero">
+            <div>
+              <h2>Behind the scenes</h2>
+              <p>Everything the hotel tells its guests, and how its concierge answers them.</p>
+            </div>
+            <div className="panel">
+              {provider ? <StaffSignIn provider={provider} roles={roles} onSignedIn={signIn} /> : <DevSignIn client={client} roles={roles} onSignedIn={signIn} />}
+            </div>
+          </main>
+          <footer className="page-end">
+            <PhotoCredits credits={[heroCredit]} />
+          </footer>
+        </>
+      )}
     </>
   );
 }

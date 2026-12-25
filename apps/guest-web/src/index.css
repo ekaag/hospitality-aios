@@ -1,40 +1,48 @@
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-}
-
-body {
-  margin: 0 auto;
-  max-width: 48rem;
-  padding: 1rem;
-}
-
-header {
-  align-items: baseline;
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
+/* The guest's home page and stay; colours, type, and controls come from the theme. */
+.hero-stay {
+  min-height: 24rem;
 }
 
 .stay {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem 4rem;
+  margin: 0 auto;
+  max-width: 96rem;
+  padding: 3rem var(--gutter);
+  scroll-margin-top: 1rem;
+}
+
+.stay > [role="alert"] {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 60rem) {
+  .stay {
+    grid-template-columns: 1fr 20rem;
+  }
+}
+
+/* Conversation */
+.chat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .messages {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.9rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .messages li {
-  border-radius: 0.75rem;
-  max-width: 80%;
-  padding: 0.5rem 0.75rem;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  padding: 0.75rem 1rem;
 }
 
 .messages li p {
@@ -44,71 +52,232 @@ header {
 
 .messages .mine {
   align-self: flex-end;
-  background: color-mix(in srgb, CanvasText 12%, Canvas);
+  background: var(--night);
+  color: var(--ivory);
 }
 
 .messages .theirs {
   align-self: flex-start;
-  border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+  background: var(--ivory);
 }
 
-.messages .pending {
-  opacity: 0.7;
+.messages .mine button {
+  border-color: var(--gilt);
+  color: var(--gilt);
+}
+
+.messages .mine [role="alert"] {
+  color: #ffc9bd;
 }
 
 .from,
 .messages time {
-  font-size: 0.8rem;
-  opacity: 0.75;
+  font-size: 0.85rem;
+  opacity: 0.8;
 }
 
 .suggestions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .suggestions p {
   flex-basis: 100%;
-  margin: 0;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
 }
 
 .waiting {
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.2rem;
   font-style: italic;
-  opacity: 0.75;
 }
 
 .composer {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.5rem;
   grid-template-columns: 1fr auto;
+  margin-top: 1.5rem;
 }
 
 .composer label {
+  color: var(--muted);
   grid-column: 1 / -1;
 }
 
 .composer textarea {
-  font: inherit;
+  min-width: 0;
   resize: vertical;
 }
 
+/* Requests */
 .requests ul {
   display: grid;
-  gap: 0.5rem;
   list-style: none;
+  margin: 1rem 0 0;
   padding: 0;
 }
 
 .requests li {
-  border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
-  border-radius: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  padding: 1rem 0;
+}
+
+.requests strong {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.requests .status {
+  color: var(--brass);
+  font-weight: 500;
 }
 
 .requests .Exception {
-  font-weight: bold;
+  color: var(--alarm);
+}
+
+/* Around the hotel */
+.discover {
+  margin: 0 auto;
+  max-width: 96rem;
+  padding: 5rem var(--gutter);
+}
+
+.discover > h2,
+.events h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+}
+
+.places {
+  display: grid;
+  gap: 3.5rem 2rem;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+}
+
+.places li {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-rows: auto 1fr;
+}
+
+.places img,
+.events img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.places img {
+  aspect-ratio: 4 / 3;
+}
+
+.places h3 {
+  font-size: 2.1rem;
+}
+
+.places p {
+  margin: 0.35rem 0;
+}
+
+.places .kind {
+  color: var(--brass);
+}
+
+.places button,
+.events-intro button {
+  margin-top: 0.75rem;
+  text-align: left;
+}
+
+@media (min-width: 48rem) {
+  .places {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .places li {
+    grid-column: span 3;
+  }
+}
+
+/* The pool and the rooms lead; the rest follow four abreast. */
+@media (min-width: 75rem) {
+  .places {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .places li {
+    grid-column: span 3;
+  }
+
+  .places li:nth-child(1) {
+    grid-column: span 7;
+  }
+
+  .places li:nth-child(2) {
+    grid-column: span 5;
+  }
+
+  .places li:nth-child(-n + 2) img {
+    aspect-ratio: auto;
+    height: 32rem;
+  }
+}
+
+/* What's on */
+.events {
+  background: var(--night);
+  color: var(--ivory);
+  padding: 5rem var(--gutter);
+}
+
+.events-intro {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  justify-content: space-between;
+}
+
+.events-intro button {
+  border-color: var(--gilt);
+  color: var(--gilt);
+}
+
+.events-intro button:hover:not(:disabled) {
+  background: var(--gilt);
+  color: var(--night);
+}
+
+.events ul {
+  display: grid;
+  gap: 2rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+}
+
+.events li img {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+
+.events h3 {
+  margin-top: 1rem;
+}
+
+.events li p {
+  margin: 0.35rem 0 0;
+  opacity: 0.85;
 }

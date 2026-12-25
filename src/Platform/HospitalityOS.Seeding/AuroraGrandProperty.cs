@@ -43,7 +43,7 @@ internal sealed class AuroraGrandProperty(
             "organization",
             AuroraGrand.OrganizationId.Value,
             () => organizations.GetAsync(AuroraGrand.OrganizationId, cancellationToken),
-            () => organizations.CreateAsync(new CreateOrganizationRequest("Aurora Hotels"), cancellationToken)).ConfigureAwait(false);
+            () => organizations.CreateAsync(new CreateOrganizationRequest("Venta Pillar Hotels"), cancellationToken)).ConfigureAwait(false);
         await steps.EnsureAsync(
             "property",
             AuroraGrand.PropertyId.Value,
@@ -51,7 +51,7 @@ internal sealed class AuroraGrandProperty(
             () => properties.CreateAsync(
                 new CreatePropertyRequest(
                     AuroraGrand.OrganizationId,
-                    "Aurora Grand",
+                    "Venta Pillar",
                     AuroraGrand.TimeZone,
                     new PropertyAddress("1 Strand", null, "London", null, "WC2N 5HR", "GB"),
                     "+44 20 7946 0000",
@@ -180,7 +180,7 @@ internal sealed class AuroraGrandProperty(
             AuroraGrand.SmokingPolicy,
             PolicyType.Smoking,
             "Smoking",
-            "The Aurora Grand is non-smoking throughout, including balconies. A GBP 250 cleaning charge applies.",
+            "Venta Pillar is non-smoking throughout, including balconies. A GBP 250 cleaning charge applies.",
             null,
             cancellationToken).ConfigureAwait(false);
     }
@@ -205,7 +205,7 @@ internal sealed class AuroraGrandProperty(
         await ContentAsync(
             AuroraGrand.OverviewContent,
             ContentType.Overview,
-            "Welcome to the Aurora Grand",
+            "Welcome to Venta Pillar",
             "A riverside hotel on the Strand with an indoor pool, a gym, Saffron for modern Indian dining, and Harbour Grill for seafood.",
             [],
             cancellationToken).ConfigureAwait(false);
@@ -213,7 +213,7 @@ internal sealed class AuroraGrandProperty(
             AuroraGrand.WiFiContent,
             ContentType.Faq,
             "How do I connect to the Wi-Fi?",
-            "Join the Aurora-Guest network; the password is printed on your key card sleeve.",
+            "Join the Venta-Guest network; the password is printed on your key card sleeve.",
             ["wifi", "internet"],
             cancellationToken).ConfigureAwait(false);
         await ContentAsync(

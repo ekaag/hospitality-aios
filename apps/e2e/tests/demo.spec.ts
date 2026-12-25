@@ -2,7 +2,7 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 import { apps } from "../playwright.config";
 
 /**
- * The Phase 1 demo script (spec §43), as the guest and the staff see it. Alex, in room 412, chats with the Aurora Grand
+ * The Phase 1 demo script (spec §43), as the guest and the staff see it. Alex, in room 412, chats with Venta Pillar
  * in the guest app; housekeeping works in the staff app. No manager takes part.
  */
 

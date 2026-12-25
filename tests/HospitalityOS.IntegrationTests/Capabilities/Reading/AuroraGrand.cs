@@ -39,7 +39,7 @@ internal sealed class AuroraGrand
     {
         TenantId = tenantId;
         Property = Create(Property.Create(PropertyId, tenantId, new OrganizationId(Guid.CreateVersion7()), new PropertyDetails(
-            "Aurora Grand",
+            "Venta Pillar",
             "Europe/London",
             new PostalAddress("1 Strand", null, "London", null, "WC2N 5HR", "GB"),
             "+44 20 7946 0000"), Now));
@@ -81,7 +81,7 @@ internal sealed class AuroraGrand
             PolicyType.Cancellation, "2027 cancellation terms", "Not in effect yet.", EffectiveFrom: new DateOnly(2027, 1, 1)), Now));
 
         WiFi = Published(ContentItem.Create(new ContentItemId(Guid.CreateVersion7()), tenantId, PropertyId, new ContentItemDetails(
-            ContentType.Faq, "Wi-Fi", "Join the Aurora-Guest network; the password is on your key card.", Tags: ["internet"]), Now));
+            ContentType.Faq, "Wi-Fi", "Join the Venta-Guest network; the password is on your key card.", Tags: ["internet"]), Now));
         Parking = Published(ContentItem.Create(new ContentItemId(Guid.CreateVersion7()), tenantId, PropertyId, new ContentItemDetails(
             ContentType.Directions, "Parking", "The car park entrance is on Savoy Street; the network of signs leads to valet parking."), Now));
         Create(ContentItem.Create(new ContentItemId(Guid.CreateVersion7()), tenantId, PropertyId, new ContentItemDetails(ContentType.Announcement, "Spa opening", "Wi-Fi in the spa soon."), Now));

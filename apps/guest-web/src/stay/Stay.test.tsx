@@ -151,6 +151,18 @@ describe("Stay", () => {
     expect(screen.queryByText("The concierge is replying…")).toBeNull();
   });
 
+  it("asks the concierge about a place shown further down the page, once there is a conversation", async () => {
+    const { state, client } = hotel();
+    render(<Stay client={client} token="t" persona="guest-alex" newId={() => "id-1"} connect={hub().connect} />);
+
+    const ask = screen.getByRole("button", { name: "When is the gym open?" });
+    expect(ask).toHaveProperty("disabled", true);
+    await waitFor(() => expect(ask).toHaveProperty("disabled", false));
+    fireEvent.click(ask);
+
+    await waitFor(() => expect(state.posted).toEqual([{ text: "When is the gym open?", clientMessageId: "id-1" }]));
+  });
+
   it("sends a message that failed again with the same ID, so it is recorded once", async () => {
     const { state, client } = hotel();
     state.failNextPost = true;

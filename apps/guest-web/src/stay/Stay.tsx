@@ -1,6 +1,7 @@
 import type { ApiClient } from "@hospitalityos/api-client";
 import { useRealtime, type Connect } from "@hospitalityos/realtime";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Discover } from "../home/Discover";
 import { Chat, type Message, type Pending } from "./Chat";
 import { rememberConversation, rememberedConversation } from "./conversation";
 import { Requests, type GuestRequest } from "./Requests";
@@ -26,6 +27,7 @@ export function Stay({ client, token, persona, newId = () => crypto.randomUUID()
   const [pending, setPending] = useState<Pending[]>([]);
   const [requests, setRequests] = useState<GuestRequest[]>([]);
   const [problem, setProblem] = useState<string | undefined>();
+  const chat = useRef<HTMLDivElement>(null);
 
   // The conversation the guest was in, if it is still open; otherwise a new one.
   useEffect(() => {
@@ -111,20 +113,35 @@ export function Stay({ client, token, persona, newId = () => crypto.randomUUID()
     }
   }
 
+  // A question from further down the page is asked in the conversation, so take the guest to it.
+  function ask(text: string) {
+    chat.current?.scrollIntoView({ behavior: "smooth" });
+    void post({ clientMessageId: newId(), text });
+  }
+
   const last = messages.at(-1);
 
   return (
-    <div className="stay">
-      {problem && <p role="alert">{problem}</p>}
-      <Chat
-        messages={messages}
-        pending={pending}
-        waiting={pending.length === 0 && last?.sender === "Guest"}
-        ready={conversation !== undefined}
-        onSend={(text) => post({ clientMessageId: newId(), text })}
-        onRetry={post}
-      />
-      <Requests requests={requests} />
-    </div>
+    <>
+      <div className="hero hero-stay">
+        <div>
+          <h2>At your service</h2>
+          <p>Ask the concierge about the hotel, or tell us what you need.</p>
+        </div>
+      </div>
+      <div className="stay" ref={chat}>
+        {problem && <p role="alert">{problem}</p>}
+        <Chat
+          messages={messages}
+          pending={pending}
+          waiting={pending.length === 0 && last?.sender === "Guest"}
+          ready={conversation !== undefined}
+          onSend={(text) => post({ clientMessageId: newId(), text })}
+          onRetry={post}
+        />
+        <Requests requests={requests} />
+      </div>
+      <Discover onAsk={ask} ready={conversation !== undefined} />
+    </>
   );
 }

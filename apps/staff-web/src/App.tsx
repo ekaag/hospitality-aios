@@ -1,6 +1,7 @@
 import { createApiClient, type ApiClient } from "@hospitalityos/api-client";
 import { DevSignIn, useDevSession, type DevSession } from "@hospitalityos/dev-auth";
 import { entraProvider, readSignInConfig, StaffSignIn } from "@hospitalityos/sign-in";
+import { heroCredit, Masthead, PhotoCredits } from "@hospitalityos/theme";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Guests } from "./guests/Guests";
 import { Board } from "./work/Board";
@@ -26,22 +27,27 @@ export function App() {
 
   return (
     <>
-      <header>
-        <h1>HospitalityOS · Staff</h1>
-        {session && (
-          <p>
-            {session.persona.displayName} ({session.persona.role}){" "}
-            <button type="button" onClick={signOutEverywhere}>
-              Sign out
-            </button>
-          </p>
-        )}
-      </header>
-      <main>{session ? <Signed client={client} session={session} /> : provider ? (
-          <StaffSignIn provider={provider} roles={roles} onSignedIn={signIn} />
-        ) : (
-          <DevSignIn client={client} roles={roles} onSignedIn={signIn} />
-        )}</main>
+      <Masthead area="Staff" user={session && { name: session.persona.displayName, role: session.persona.role }} onSignOut={signOutEverywhere} />
+      {session ? (
+        <main className="workspace">
+          <Signed client={client} session={session} />
+        </main>
+      ) : (
+        <>
+          <main className="hero">
+            <div>
+              <h2>Behind the scenes</h2>
+              <p>The hotel's work, live: what to do next, what is waiting, and what is done.</p>
+            </div>
+            <div className="panel">
+              {provider ? <StaffSignIn provider={provider} roles={roles} onSignedIn={signIn} /> : <DevSignIn client={client} roles={roles} onSignedIn={signIn} />}
+            </div>
+          </main>
+          <footer className="page-end">
+            <PhotoCredits credits={[heroCredit]} />
+          </footer>
+        </>
+      )}
     </>
   );
 }
@@ -90,10 +96,10 @@ function Signed({ client, session }: { client: ApiClient; session: DevSession })
   return (
     <>
       {oversees && (
-        <nav aria-label="Areas">
+        <nav aria-label="Areas" className="areas">
           <button type="button" aria-pressed={area === "work"} onClick={() => setArea("work")}>
             Work
-          </button>{" "}
+          </button>
           <button type="button" aria-pressed={area === "guests"} onClick={() => setArea("guests")}>
             Guests
           </button>

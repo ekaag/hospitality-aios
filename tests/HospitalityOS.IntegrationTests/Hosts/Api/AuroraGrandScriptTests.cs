@@ -43,7 +43,7 @@ public sealed class AuroraGrandScriptTests : IAsyncLifetime
             ("What time is check-out?", "Check-in is from 15:00 and check-out is by 11:00."),
             ("Can I bring my dog?", "Dogs up to 15 kg are welcome"),
             ("Can I smoke on the balcony?", "non-smoking throughout"),
-            ("What's the wifi password?", "Join the Aurora-Guest network"),
+            ("What's the wifi password?", "Join the Venta-Guest network"),
             ("Is there parking?", "Valet parking is at the Savoy Street entrance"),
             ("Any vegetarian food?", "paneer tikka (GBP 12.50)"),
             ("Where can we have dinner?", "Saffron serves modern Indian food at dinner"),

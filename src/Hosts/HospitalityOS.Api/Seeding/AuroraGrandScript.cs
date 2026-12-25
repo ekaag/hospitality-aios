@@ -85,8 +85,8 @@ internal static class AuroraGrandScript
             "Check-in is from 15:00 and check-out is by 11:00. You can ask reception for a late check-out until 13:00, subject to availability.",
             [checkInCheckOut]),
         new(["dog", "pets"], "Property_GetPolicy", new { propertyId = property, type = "Pets" }, "Dogs up to 15 kg are welcome for GBP 30 per night; please let us know before you arrive.", [pets]),
-        new(["smok", "vape"], "Property_GetPolicy", new { propertyId = property, type = "Smoking" }, "The Aurora Grand is non-smoking throughout, including balconies; a GBP 250 cleaning charge applies.", [smoking]),
-        new(["wifi", "wi-fi", "internet"], "Property_SearchContent", new { propertyId = property, query = "wifi" }, "Join the Aurora-Guest network; the password is printed on your key card sleeve.", [wiFi]),
+        new(["smok", "vape"], "Property_GetPolicy", new { propertyId = property, type = "Smoking" }, "Venta Pillar is non-smoking throughout, including balconies; a GBP 250 cleaning charge applies.", [smoking]),
+        new(["wifi", "wi-fi", "internet"], "Property_SearchContent", new { propertyId = property, query = "wifi" }, "Join the Venta-Guest network; the password is printed on your key card sleeve.", [wiFi]),
         new(["parking", "park my", "valet"], "Property_SearchContent", new { propertyId = property, query = "parking" }, "Valet parking is at the Savoy Street entrance, GBP 45 per night. Leave your keys with the doorman.", [parking]),
         new(
             ["vegetarian", "vegan"],

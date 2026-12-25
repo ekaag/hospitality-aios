@@ -1,18 +1,95 @@
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-}
-
-body {
+/* The staff surface; colours, type, and controls come from the theme. */
+.workspace {
   margin: 0 auto;
-  max-width: 48rem;
-  padding: 1rem;
+  max-width: 90rem;
+  padding: 2rem var(--gutter) 4rem;
 }
 
-header {
+.areas,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cards {
+  align-items: start;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+}
+
+.card header {
   align-items: baseline;
   display: flex;
   gap: 1rem;
   justify-content: space-between;
+}
+
+.card h3 {
+  font-size: 2rem;
+}
+
+.status {
+  color: var(--brass);
+  font-weight: 500;
+}
+
+.status-failed,
+.status-expired,
+.overdue,
+.problem {
+  color: var(--alarm);
+}
+
+.card ul {
+  font-size: 1.15rem;
+  list-style: none;
+  padding: 0;
+}
+
+.card dl {
+  display: grid;
+  gap: 0.2rem 1rem;
+  grid-template-columns: auto 1fr;
+}
+
+.card dt {
+  color: var(--muted);
+}
+
+.card dd {
+  margin: 0;
+}
+
+.actions,
+.card form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.card form label {
+  display: grid;
+  flex-basis: 100%;
+  gap: 0.35rem;
+}
+
+.guests {
+  overflow-x: auto;
+}
+
+.guests aside {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+  padding: 1.25rem;
 }
