@@ -119,7 +119,9 @@ public sealed class GuestServiceControllerTests : IAsyncLifetime
             "HumanActionAccepted", "HumanActionStarted", "ServiceRequestUpdated", "HumanActionCompleted", "ServiceRequestCompleted",
             "GuestNotificationRequested", "GuestNotificationSent",
         ];
-        IReadOnlyList<EventMessage> flow = await FlowUntilAsync(question, "GuestNotificationSent");
+        await FlowUntilAsync(question, "GuestNotificationSent");
+        // The news is recorded in the conversation after it is sent, so the flow is whole only once that has followed.
+        IReadOnlyList<EventMessage> flow = await FlowUntilAsync(question, "GuestMessageSent", count: 2);
         Assert.All(journey, type => Assert.Single(flow, message => message.EventType == type));
 
         // The acknowledgement and the news that it is done.
@@ -338,9 +340,9 @@ public sealed class GuestServiceControllerTests : IAsyncLifetime
     }
 
     /// <summary>
-    /// The message's flow once it holds an event of <paramref name="type"/>: events reach the store as they are dispatched.
+    /// The message's flow once it holds <paramref name="count"/> events of <paramref name="type"/>: events reach the store as they are dispatched.
     /// </summary>
-    private async Task<IReadOnlyList<EventMessage>> FlowUntilAsync(GuestMessageResponse question, string type)
+    private async Task<IReadOnlyList<EventMessage>> FlowUntilAsync(GuestMessageResponse question, string type, int count = 1)
     {
         using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(Cancellation);
         timeout.CancelAfter(TimeSpan.FromSeconds(10));
@@ -349,7 +351,7 @@ public sealed class GuestServiceControllerTests : IAsyncLifetime
         {
             IReadOnlyList<EventMessage> flow = await FlowAsync(question);
 
-            if (flow.Any(message => message.EventType == type))
+            if (flow.Count(message => message.EventType == type) >= count)
             {
                 return flow;
             }
