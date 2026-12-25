@@ -1,4 +1,6 @@
 export interface MastheadProps {
+  /** The hotel, or the group of hotels, whose app it is. */
+  name: string;
   /** Which of the hotel's apps this is, e.g. "Staff". */
   area: string;
   user?: { name: string; role: string } | undefined;
@@ -8,12 +10,12 @@ export interface MastheadProps {
 /**
  * The top of every app: the hotel's mark and name, which app it is, and who is signed in.
  */
-export function Masthead({ area, user, onSignOut }: MastheadProps) {
+export function Masthead({ name, area, user, onSignOut }: MastheadProps) {
   return (
     <header className="masthead">
       <h1>
         <Mark />
-        <span className="masthead-name">Venta Pillar</span> <span className="masthead-area">{area}</span>
+        <span className="masthead-name">{name}</span> <span className="masthead-area">{area}</span>
       </h1>
       {user && (
         <p className="masthead-user">

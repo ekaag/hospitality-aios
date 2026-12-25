@@ -11,8 +11,33 @@ React + TypeScript + Vite apps over the HospitalityOS API, in one pnpm workspace
 | `packages/dev-auth` | The local "sign in as" picker | | |
 | `packages/theme` | The Venta Pillar's look: colours, type, controls, masthead, and photo credits | | |
 | `packages/realtime` | Live updates: `useRealtime` over the API's SignalR hub | | |
+| `packages/theme` | The look: colours, type, controls, masthead, the hotels' halls and palettes, the hotel picker, and photo credits | | |
 
 Apps never import from each other; shared code lives in `packages/` (solution-structure.md §7).
+
+Every app imports `@hospitalityos/theme/theme.css` first, then its own layout. The theme styles plain semantic HTML, so
+components keep their roles and labels and no component library is needed. Each reference hotel has its own hall behind the
+welcome and its own palette: the Venta Pillar in ivory, espresso, and brass, and the Mysore Grand in maroon and gold. An app
+sets `data-hotel` on `<html>` for the hotel it shows (`useHotelLook`); a hotel without a look gets the Venta Pillar's.
+
+## Two hotels
+
+The seed puts two hotels in the reference tenant: the **Venta Pillar**, London (Alex in room 412; Sam, Jo, and Ravi on
+the roster), where the demos and AI evaluations run, and the **Mysore Grand**, Mysuru (Ananya in room 210; Lakshmi,
+Kiran, and Arjun on the roster), configured as fully, with menus in rupees. Dana (manager) and Priya (administrator)
+work across both.
+
+Every app has a **Hotel** drop-down on its banner (and, in the guest and staff apps, before signing in), and the whole app follows the hotel chosen:
+
+- **Guest:** the stay's hotel names the app and dresses it (`GET /api/v1/stay`). Locally, picking another hotel signs in
+  as that hotel's guest, so the chat, the requests, and the concierge's answers are that hotel's. A guest who opened
+  their stay from a check-in link sees their own hotel only.
+- **Staff and admin:** before signing in, the hotel decides who is offered: its people, and those who work across
+  hotels. Managers and administrators switch hotels in place; a worker starts at their own, and choosing another signs
+  them out to sign in as someone who works there.
+
+The choice is remembered per app in that browser. Locally, the Fake models play the `reference-hotels` script, which
+answers for each hotel from its own records.
 
 ## Run locally
 
@@ -28,8 +53,9 @@ If a page stays blank after dependencies change, restart its dev server with `--
 
 ## Photos
 
-The guest home page's photos are in `guest-web/src/home/photos`, each with its author, source, and licence in
-`photos.ts`; the hall behind every welcome is `packages/theme/src/hero.jpg`. They are CC0 or Creative Commons stock, so the
+The guest home pages' photos are in `guest-web/src/home/photos`, each with its author, source, and licence in
+`photos.ts`; the halls behind the welcomes are
+`packages/theme/src/hero.jpg` (Venta Pillar) and `hero-mysore-grand.jpg`, credited in `credits.ts`. They are CC0 or Creative Commons stock, so the
 "Photo credits" at the foot of the page must stay for as long as they are used. To use the hotel's own, replace a file and its entry.
 
 ## Signing in

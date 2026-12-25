@@ -1,4 +1,4 @@
-/* The Venta Pillar: ivory, espresso, and brass; Cormorant Garamond for display, Jost for everything else. */
+/* The Venta Pillar in ivory, espresso, and brass, and the Mysore Grand in maroon and gold; Cormorant Garamond for display, Jost for everything else. */
 @font-face {
   font-display: swap;
   font-family: "Cormorant Garamond";
@@ -31,6 +31,8 @@
   --gilt: #dcb978;
   --night: #1a1410;
   --alarm: #9b2c1f;
+  --shade: 20 14 10;
+  --hall: url("./hero.jpg") center 40% / cover;
   --display: "Cormorant Garamond", Georgia, serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
 
@@ -39,6 +41,19 @@
   color-scheme: light;
   font-family: Jost, system-ui, sans-serif;
   line-height: 1.6;
+}
+
+:root[data-hotel="mysore-grand"] {
+  --ivory: #fbf3e4;
+  --paper: #fffdf8;
+  --ink: #2a1418;
+  --muted: #70524f;
+  --line: #e4cfae;
+  --brass: #87203a;
+  --gilt: #ecc268;
+  --night: #300d18;
+  --shade: 38 9 18;
+  --hall: url("./hero-mysore-grand.jpg") center 45% / cover;
 }
 
 *,
@@ -221,13 +236,14 @@ th {
 /* The pillared hall, behind a welcome */
 .hero {
   background:
-    linear-gradient(to top, rgb(20 14 10 / 92%), rgb(20 14 10 / 45%) 55%, rgb(20 14 10 / 10%)),
-    var(--night) url("./hero.jpg") center 40% / cover;
+    linear-gradient(to top, rgb(var(--shade) / 92%), rgb(var(--shade) / 45%) 55%, rgb(var(--shade) / 10%)),
+    var(--night) var(--hall);
   color: var(--ivory);
   display: grid;
   gap: 2rem 4rem;
   min-height: 88svh;
   padding: 6rem var(--gutter) 3.5rem;
+  position: relative;
 }
 
 .hero > * {
@@ -263,14 +279,49 @@ th {
 /* Stacked, the words reach up into the chandelier, so the hall is darker behind them. */
 @media (max-width: 59.99rem) {
   .hero {
-    background-image: linear-gradient(to top, rgb(20 14 10 / 92%), rgb(20 14 10 / 62%) 75%, rgb(20 14 10 / 25%)), url("./hero.jpg");
+    background:
+      linear-gradient(to top, rgb(var(--shade) / 92%), rgb(var(--shade) / 62%) 75%, rgb(var(--shade) / 25%)),
+      var(--night) var(--hall);
     padding-top: 11rem;
   }
 }
 
+/* A banner over the work */
+.hero-compact {
+  min-height: 0;
+  padding: 7rem var(--gutter) 2rem;
+}
+
+.hero-compact h2 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.hero-compact p {
+  margin-bottom: 0;
+}
+
+.hero-aside {
+  position: absolute;
+  right: var(--gutter);
+  top: 1.25rem;
+}
+
+.hotel-picker {
+  align-items: center;
+  background: rgb(var(--shade) / 78%);
+  border: 1px solid rgb(220 185 120 / 45%);
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
+}
+
+.hotel-picker select {
+  color: var(--ink);
+}
+
 /* Signing in, on the hero */
 .panel {
-  background: rgb(20 14 10 / 78%);
+  background: rgb(var(--shade) / 78%);
   border: 1px solid rgb(220 185 120 / 45%);
   padding: 1.5rem;
 }

@@ -51,7 +51,7 @@ internal sealed class AuroraGrandProperty(
             () => properties.CreateAsync(
                 new CreatePropertyRequest(
                     AuroraGrand.OrganizationId,
-                    "Venta Pillar",
+                    AuroraGrand.Name,
                     AuroraGrand.TimeZone,
                     new PropertyAddress("1 Strand", null, "London", null, "WC2N 5HR", "GB"),
                     "+44 20 7946 0000",
@@ -142,7 +142,7 @@ internal sealed class AuroraGrandProperty(
         ValueList<WeeklyHours> weekly,
         ValueList<HoursOverride> overrides,
         CancellationToken cancellationToken) =>
-        SeedHours.EnsureAsync(steps, hours, record, id, subject, weekly, overrides, cancellationToken);
+        SeedHours.EnsureAsync(steps, hours, AuroraGrand.PropertyId, record, id, subject, weekly, overrides, cancellationToken);
 
     private static ValueList<WeeklyHours> Daily(params OpeningInterval[] intervals) => SeedHours.Daily(intervals);
 

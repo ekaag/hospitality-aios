@@ -1,6 +1,7 @@
 import type { ApiClient } from "@hospitalityos/api-client";
 import { useRealtime, type Connect } from "@hospitalityos/realtime";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Hero } from "@hospitalityos/theme";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Discover } from "../home/Discover";
 import { Chat, type Message, type Pending } from "./Chat";
 import { rememberConversation, rememberedConversation } from "./conversation";
@@ -14,6 +15,11 @@ export interface StayProps {
   /** Makes each message's client ID, which makes sending it again safe (P8). */
   newId?: () => string;
   connect?: Connect;
+  /** The stay's hotel and room, once known. */
+  hotel?: string | undefined;
+  room?: string | undefined;
+  /** Shown at the banner's top right, such as the hotel picker. */
+  aside?: ReactNode;
 }
 
 /**
@@ -21,7 +27,7 @@ export interface StayProps {
  * still pending. Both are read again whenever the API says the stay changed (a reply, a notification, a request moving
  * on), so nothing is polled; replies arrive asynchronously, once the concierge has handled the message.
  */
-export function Stay({ client, token, persona, newId = () => crypto.randomUUID(), connect }: StayProps) {
+export function Stay({ client, token, persona, newId = () => crypto.randomUUID(), connect, hotel, room, aside }: StayProps) {
   const [conversation, setConversation] = useState<string | undefined>();
   const [messages, setMessages] = useState<Message[]>([]);
   const [pending, setPending] = useState<Pending[]>([]);
@@ -123,12 +129,9 @@ export function Stay({ client, token, persona, newId = () => crypto.randomUUID()
 
   return (
     <>
-      <div className="hero hero-stay">
-        <div>
-          <h2>At your service</h2>
-          <p>Ask the concierge about the hotel, or tell us what you need.</p>
-        </div>
-      </div>
+      <Hero title={hotel ? `Welcome to ${hotel}` : "At your service"} compact aside={aside}>
+        {room ? `Room ${room}. ` : ""}Ask the concierge about the hotel, or tell us what you need.
+      </Hero>
       <div className="stay" ref={chat}>
         {problem && <p role="alert">{problem}</p>}
         <Chat
@@ -141,7 +144,7 @@ export function Stay({ client, token, persona, newId = () => crypto.randomUUID()
         />
         <Requests requests={requests} />
       </div>
-      <Discover onAsk={ask} ready={conversation !== undefined} />
+      <Discover hotel={hotel} onAsk={ask} ready={conversation !== undefined} />
     </>
   );
 }

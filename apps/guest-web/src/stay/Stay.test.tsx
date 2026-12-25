@@ -153,7 +153,7 @@ describe("Stay", () => {
 
   it("asks the concierge about a place shown further down the page, once there is a conversation", async () => {
     const { state, client } = hotel();
-    render(<Stay client={client} token="t" persona="guest-alex" newId={() => "id-1"} connect={hub().connect} />);
+    render(<Stay client={client} token="t" persona="guest-alex" hotel="Venta Pillar" newId={() => "id-1"} connect={hub().connect} />);
 
     const ask = screen.getByRole("button", { name: "When is the gym open?" });
     expect(ask).toHaveProperty("disabled", true);

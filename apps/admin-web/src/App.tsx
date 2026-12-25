@@ -1,7 +1,7 @@
 import { createApiClient, type ApiClient } from "@hospitalityos/api-client";
-import { DevSignIn, useDevSession, type DevSession } from "@hospitalityos/dev-auth";
+import { DevSignIn, hotelsOf, useDevPersonas, useDevSession, type DevSession } from "@hospitalityos/dev-auth";
 import { entraProvider, readSignInConfig, StaffSignIn } from "@hospitalityos/sign-in";
-import { heroCredit, Masthead, PhotoCredits } from "@hospitalityos/theme";
+import { Hero, heroCredits, HotelPicker, lookOf, Masthead, PhotoCredits, useChosenHotel, useHotelLook } from "@hospitalityos/theme";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Admin } from "./admin/Admin";
 
@@ -26,37 +26,53 @@ export function App() {
 
   return (
     <>
-      <Masthead area="Admin" user={session && { name: session.persona.displayName, role: session.persona.role }} onSignOut={signOutEverywhere} />
-      {session ? (
-        <main className="workspace">
-          <Signed client={client} session={session} />
-        </main>
-      ) : (
-        <>
-          <main className="hero">
-            <div>
-              <h2>Behind the scenes</h2>
-              <p>Everything the hotel tells its guests, and how its concierge answers them.</p>
-            </div>
-            <div className="panel">
-              {provider ? <StaffSignIn provider={provider} roles={roles} onSignedIn={signIn} /> : <DevSignIn client={client} roles={roles} onSignedIn={signIn} />}
-            </div>
-          </main>
-          <footer className="page-end">
-            <PhotoCredits credits={[heroCredit]} />
-          </footer>
-        </>
-      )}
+      <Masthead name="Venta Pillar Hotels" area="Admin" user={session && { name: session.persona.displayName, role: session.persona.role }} onSignOut={signOutEverywhere} />
+      {session ? <Signed client={client} session={session} /> : <SignInWelcome client={client} onSignedIn={signIn} />}
     </>
   );
 }
 
 /**
- * The admin surface for the caller's property: the tenant's first, as Phase 1 runs one property per tenant.
+ * Before signing in: the chosen hotel's picture and a picker to choose another; locally, the people of that hotel and
+ * those who work across hotels (administrators and managers work across them all).
+ */
+function SignInWelcome({ client, onSignedIn }: { client: ApiClient; onSignedIn: (session: DevSession) => void }) {
+  const { personas } = useDevPersonas(client, roles, !provider);
+  const hotels = hotelsOf(personas);
+  const [chosen, choose] = useChosenHotel("admin-web", hotels);
+  const name = hotels.find((hotel) => hotel.id === chosen)?.name;
+  const look = lookOf(name);
+  useHotelLook(look);
+
+  return (
+    <>
+      <main>
+        <Hero
+          title={name ?? "Behind the scenes"}
+          aside={chosen && hotels.length > 1 ? <HotelPicker hotels={hotels} value={chosen} onChange={choose} /> : undefined}
+          panel={provider ? <StaffSignIn provider={provider} roles={roles} onSignedIn={onSignedIn} /> : <DevSignIn client={client} roles={roles} hotel={chosen} onSignedIn={onSignedIn} />}
+        >
+          Everything the hotel tells its guests, and how its concierge answers them.
+        </Hero>
+      </main>
+      <footer className="page-end">
+        <PhotoCredits credits={[heroCredits[look]]} />
+      </footer>
+    </>
+  );
+}
+
+/**
+ * The admin surface for one of the tenant's hotels, chosen from the banner (the one last chosen here, else the first by
+ * name); the page takes on that hotel's look.
  */
 function Signed({ client, session }: { client: ApiClient; session: DevSession }) {
-  const [propertyId, setPropertyId] = useState<string | undefined>();
+  const [hotels, setHotels] = useState<{ id: string; name: string }[] | undefined>();
   const [problem, setProblem] = useState<string | undefined>();
+  const [propertyId, choose] = useChosenHotel("admin-web", hotels);
+  const hotel = hotels?.find((each) => each.id === propertyId);
+  const look = lookOf(hotel?.name);
+  useHotelLook(look);
 
   useEffect(() => {
     let current = true;
@@ -64,7 +80,7 @@ function Signed({ client, session }: { client: ApiClient; session: DevSession })
     client.GET("/api/v1/properties").then(
       ({ data }) => {
         if (current) {
-          setPropertyId(data?.[0]?.id);
+          setHotels(data?.map((property) => ({ id: property.id, name: property.name })));
           setProblem(data?.[0] ? undefined : "There is no property to show.");
         }
       },
@@ -81,8 +97,32 @@ function Signed({ client, session }: { client: ApiClient; session: DevSession })
   }, [client]);
 
   if (problem) {
-    return <p role="alert">{problem}</p>;
+    return (
+      <main className="workspace">
+        <p role="alert">{problem}</p>
+      </main>
+    );
   }
 
-  return propertyId ? <Admin client={client} propertyId={propertyId} isAdmin={session.persona.role === "Admin"} /> : <p>Loading…</p>;
+  return propertyId && hotel ? (
+    <>
+      <Hero
+        title={hotel.name}
+        compact
+        aside={hotels && hotels.length > 1 ? <HotelPicker hotels={hotels} value={propertyId} onChange={choose} /> : undefined}
+      >
+        Configure the hotel, and see what the AI did and why.
+      </Hero>
+      <main className="workspace">
+        <Admin key={propertyId} client={client} propertyId={propertyId} isAdmin={session.persona.role === "Admin"} />
+      </main>
+      <footer className="page-end">
+        <PhotoCredits credits={[heroCredits[look]]} />
+      </footer>
+    </>
+  ) : (
+    <main className="workspace">
+      <p>Loading…</p>
+    </main>
+  );
 }

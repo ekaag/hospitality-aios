@@ -1,12 +1,20 @@
-import { heroCredit, type PhotoCredit } from "@hospitalityos/theme";
+import type { PhotoCredit } from "@hospitalityos/theme";
+import ambari from "./photos/ambari.jpg";
+import ayurvedaSpa from "./photos/ayurveda-spa.jpg";
+import chamundiHill from "./photos/chamundi-hill.jpg";
+import chamundiTerrace from "./photos/chamundi-terrace.jpg";
+import courtyardPool from "./photos/courtyard-pool.jpg";
 import deluxeKing from "./photos/deluxe-king.jpg";
 import gym from "./photos/gym.jpg";
 import harbourGrill from "./photos/harbour-grill.jpg";
 import jazzNight from "./photos/jazz-night.jpg";
 import kidsClub from "./photos/kids-club.jpg";
 import lobbyBar from "./photos/lobby-bar.jpg";
+import palaceGardens from "./photos/palace-gardens.jpg";
+import palaceIllumination from "./photos/palace-illumination.jpg";
 import pool from "./photos/pool.jpg";
 import saffron from "./photos/saffron.jpg";
+import veena from "./photos/veena.jpg";
 import wineTasting from "./photos/wine-tasting.jpg";
 import yoga from "./photos/yoga.jpg";
 
@@ -22,7 +30,7 @@ const stocksnap = "https://stocksnap.io/photo/";
 const cc0 = { licence: "CC0 1.0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/" };
 
 /**
- * The home page's photos, each with its credit. To use the hotel's own photography, replace the file and its entry.
+ * The home pages' photos, each with its credit. To use the hotel's own photography, replace the file and its entry.
  */
 export const photos = {
   pool: {
@@ -76,6 +84,67 @@ export const photos = {
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
+  ambari: {
+    src: ambari,
+    alt: "A crisp golden dosa on banana leaf with two chutneys",
+    title: "Masala dosa",
+    author: "Marajozkee",
+    source: `${commons}Masala_dosa_01.jpg`,
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  chamundiTerrace: {
+    src: chamundiTerrace,
+    alt: "Glazed chicken on skewers over a grill",
+    title: "Barbecue chicken",
+    author: "Rockstarswapnil",
+    source: `${commons}Barbeque_Chicken.JPG`,
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  palaceGardens: {
+    src: palaceGardens,
+    alt: "White palace domes above a garden in flower",
+    title: "Lalitha Mahal",
+    author: "Ezhuttukari",
+    source: `${commons}Lalitha_mahal_mysore_ml_wiki.JPG`,
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  },
+  veena: {
+    src: veena,
+    alt: "A polished wooden veena",
+    title: "Veena",
+    author: "Thamizhpparithi Maari",
+    source: `${commons}A_image_of_Veena.JPG`,
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  },
+  ayurvedaSpa: {
+    src: ayurvedaSpa,
+    alt: "Jars of ground herbs, bark, and dried petals",
+    title: "Contemporary Ayurveda",
+    author: "Hans Vivek",
+    source: `${commons}Contemporary_Ayurveda_(156350019).jpeg`,
+    ...cc0,
+  },
+  chamundiHill: {
+    src: chamundiHill,
+    alt: "The carved tower of the Chamundeshwari temple at dusk",
+    title: "Chamundeshwari temple",
+    author: "Dr Murali Mohan Gurram",
+    source: `${commons}Chamundeshwari_Devi_Temple-Dr._Murali_Mohan_Gurram_(17).jpg`,
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  palaceIllumination: {
+    src: palaceIllumination,
+    alt: "Mysore Palace's gateway outlined in lights at night",
+    title: "Lit entrance of Amba Vilas Palace",
+    author: "Sharvarism",
+    source: `${commons}Glorious_lit_entrance_of_Amba_Vilas_Palace.jpg`,
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  courtyardPool: { src: courtyardPool, alt: "A long blue pool in a walled courtyard hung with vines", title: "Swimming pool", author: "Jason Briscoe", source: `${stocksnap}swimming-pool-3HC5EH2ITW`, ...cc0 },
 } satisfies Record<string, Photo>;
-
-export const credits: readonly PhotoCredit[] = [heroCredit, ...Object.values(photos)];

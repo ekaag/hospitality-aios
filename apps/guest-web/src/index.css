@@ -1,8 +1,4 @@
 /* The guest's home page and stay; colours, type, and controls come from the theme. */
-.hero-stay {
-  min-height: 24rem;
-}
-
 .stay {
   display: grid;
   gap: 2rem 4rem;
@@ -30,12 +26,29 @@
   padding: clamp(1rem, 3vw, 2rem);
 }
 
+.chat-header {
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+}
+
+.chat-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
 .messages {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
   list-style: none;
   margin: 0;
+  max-height: 32rem;
+  overflow-y: auto;
   padding: 0;
 }
 
@@ -102,11 +115,6 @@
   gap: 0.5rem;
   grid-template-columns: 1fr auto;
   margin-top: 1.5rem;
-}
-
-.composer label {
-  color: var(--muted);
-  grid-column: 1 / -1;
 }
 
 .composer textarea {
